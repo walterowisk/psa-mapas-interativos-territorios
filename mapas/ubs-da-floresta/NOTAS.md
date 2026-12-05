@@ -17,10 +17,10 @@ basta criar uma coluna nova no CSV: o cabeçalho vira o rótulo.
 | Versão | Data | O que mudou |
 |---|---|---|
 | v0.1.0 | 2026-12-05 | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap |
+| (próxima) | 2026-12-05 | Nome corrigido: "UBS Bairro Alto" → "UBS Barro Alto" |
 
 ## Pendências
 
-- [ ] Confirmar o nome: "UBS Bairro Alto" (planilha) ou "UBS Barro Alto" (uMap)
 - [ ] Correções pedidas pelo Walter (próxima rodada)
 - [ ] Avaliar agrupamento dos pinos próximos (Marajó e Arapiuns) na visão geral
 - [ ] Preencher `foto`, `texto` e `link` quando houver material
