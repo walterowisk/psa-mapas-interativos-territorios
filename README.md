@@ -17,7 +17,7 @@ base/
   psa-mapa.css      visual comum a todos os mapas (cores e fontes do PSA)
   psa-mapa.js       motor: lê o CSV, desenha pinos, filtros, lista e balões
 mapas/<nome-do-mapa>/
-  dados.csv               pontos do mapa (cópia versionada)
+  dados.csv               pontos do mapa (fonte oficial)
   widget-elementor.html   trecho para colar num widget HTML do Elementor
   index.html              prévia (GitHub Pages)
   NOTAS.md                origem dos dados, histórico e pendências
@@ -25,17 +25,20 @@ mapas/<nome-do-mapa>/
 
 ## Como colocar um mapa no site
 
-1. Envie o `dados.csv` do mapa para a Biblioteca de Mídia do WordPress.
-2. Abra o `widget-elementor.html` do mapa, ajuste o `data-csv` com o endereço do arquivo enviado.
-3. Cole todo o conteúdo num widget **HTML** do Elementor.
+Copie todo o conteúdo do `widget-elementor.html` do mapa e cole num widget **HTML** do Elementor.
 
-O widget carrega o código deste repositório pelo [jsDelivr](https://www.jsdelivr.com), fixado numa versão
-(ex.: `@v0.1.0`). Mudanças no repositório só chegam ao site quando a versão do widget é trocada.
+O widget carrega o código **e os pontos** deste repositório pelo [jsDelivr](https://www.jsdelivr.com),
+fixados numa versão (ex.: `@v0.1.0`). Nada precisa ser enviado ao WordPress.
 
-## Como atualizar os dados
+## Como atualizar um mapa
 
-Edite o CSV (Excel ou Google Planilhas), salve em **UTF-8** e substitua o arquivo na Biblioteca de Mídia
-mantendo o mesmo nome. Depois, guarde uma cópia em `mapas/<nome>/dados.csv` aqui no repositório.
+Este repositório é a única fonte dos dados. Para incluir, mudar ou remover pontos:
+
+1. Os pontos são alterados em `mapas/<nome>/dados.csv` e enviados ao repositório (commit).
+2. Crie uma release com a nova versão: *Releases → Draft a new release → tag* `vX.Y.Z` *(alvo: main) → Publish*.
+3. No widget do Elementor, troque a versão antiga pela nova (*Localizar e substituir*, todas as ocorrências) e salve.
+
+Mudanças no repositório só aparecem no site depois do passo 3: o que está publicado nunca muda sozinho.
 
 ### Formato do CSV
 
@@ -55,8 +58,8 @@ Atributos do `<div class="psa-mapa">`:
 
 | Atributo | Exemplo | Efeito |
 |---|---|---|
-| `data-csv` | `/wp-content/uploads/mapas/ubs.csv` | CSV principal |
-| `data-csv-reserva` | endereço jsDelivr do `dados.csv` | usado se o principal falhar |
+| `data-csv` | endereço jsDelivr do `dados.csv` | de onde vêm os pontos |
+| `data-csv-reserva` | outro endereço de CSV | opcional, usado se o principal falhar |
 | `data-cores` | `{"Marajó":"#471F27"}` | cor fixa por região |
 | `data-icone` | `cruz` ou `ponto` | símbolo dentro do pino |
 

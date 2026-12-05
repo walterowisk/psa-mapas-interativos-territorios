@@ -5,7 +5,7 @@ Mapa das Unidades Básicas de Saúde (UBS) entregues pelo programa Saúde na Flo
 - **Dados:** `dados.csv` (15 unidades)
 - **Origem:** mapa do uMap [UBS-da-Floresta](https://umap.openstreetmap.fr/en/map/ubs-da-floresta_1489993) e planilha "Lista de UBS entregues com latitude/longitude"
 - **Página no site:** Territórios
-- **CSV no WordPress:** `/wp-content/uploads/mapas/ubs-da-floresta.csv`
+- **Atualização:** pontos editados só neste repositório; o site lê o `dados.csv` pela versão fixada no widget
 
 ## Colunas do balão
 
@@ -16,8 +16,7 @@ basta criar uma coluna nova no CSV: o cabeçalho vira o rótulo.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| v0.1.0 | 2026-12-05 | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap |
-| (próxima) | 2026-12-05 | Nome corrigido: "UBS Bairro Alto" → "UBS Barro Alto" |
+| v0.1.0 | 2026-12-05 | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap. Nome corrigido para "UBS Barro Alto". Pontos lidos direto do repositório |
 
 ## Pendências
 
