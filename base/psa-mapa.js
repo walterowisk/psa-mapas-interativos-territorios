@@ -8,6 +8,7 @@
  *   data-csv-reserva   endereço usado se o principal falhar (ex.: cópia no GitHub via jsDelivr)
  *   data-cores         JSON { "Região": "#cor" } — regiões sem cor usam a paleta PSA
  *   data-icone         "cruz" (padrão) ou "ponto"
+ *   data-limites       JSON [[oeste,sul],[leste,norte]] — área máxima de navegação (padrão: Brasil)
  * Colunas reconhecidas no CSV: nome, latitude, longitude, regiao, texto, foto, link.
  * Qualquer outra coluna aparece no balão usando o próprio cabeçalho como rótulo
  * (ex.: "Município", "Inaugurada em").
@@ -18,6 +19,9 @@
   var PALETA = ['#0C5058', '#71323F', '#C8862A', '#5E8C3A', '#471F27', '#2F7F86', '#A0553F', '#7A6A2E'];
   var ESTILO = 'https://tiles.openfreemap.org/styles/liberty';
   var SATELITE = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+  /* Área máxima de navegação: Brasil e parte da América do Sul (oeste, sul, leste, norte).
+     O zoom (-) para quando essa área preenche o mapa, em qualquer tamanho de tela. */
+  var LIMITES = [[-88, -38], [-28, 12]];
   var ICONES = {
     cruz: '<path d="M14.5 10h5v4.5H24v5h-4.5V24h-5v-4.5H10v-5h4.5z" fill="#FBF7ED"/>',
     ponto: '<circle cx="17" cy="17" r="5.5" fill="#FBF7ED"/>'
@@ -115,15 +119,17 @@
   }
 
   function iniciar(root) {
-    var listEl = root.querySelector('.pm-list'), chipsEl = root.querySelector('.pm-chips'), totalEl = root.querySelector('.pm-total');
+    var listEl = root.querySelector('.pm-list'), chipsEl = root.querySelector('.pm-chips');
     var icone = ICONES[root.getAttribute('data-icone')] || ICONES.cruz;
+    var limitesMapa = LIMITES;
+    try { if (root.getAttribute('data-limites')) limitesMapa = JSON.parse(root.getAttribute('data-limites')); } catch (e) { console.warn('[psa-mapa] data-limites inválido'); }
     var CORES = {};
     try { CORES = JSON.parse(root.getAttribute('data-cores') || '{}'); } catch (e) { console.warn('[psa-mapa] data-cores inválido'); }
     var P = [], marc = [], ativo = null, popup = null, cor = {};
 
     var map = new maplibregl.Map({
       container: root.querySelector('.pm-canvas'), style: ESTILO,
-      center: [-53.2, -3.6], zoom: 3.6, maxZoom: 16, attributionControl: false,
+      center: [-53.2, -3.6], zoom: 3.6, maxZoom: 16, maxBounds: limitesMapa, renderWorldCopies: false, attributionControl: false,
       cooperativeGestures: true,
       locale: {
         'CooperativeGesturesHandler.WindowsHelpText': 'Use Ctrl + rolagem para dar zoom',
@@ -137,11 +143,6 @@
 
     var pad = function () { return window.innerWidth < 860 ? 40 : 70; };
     var limites = function (itens) { var b = new maplibregl.LngLatBounds(); itens.forEach(function (p) { b.extend([p.lng, p.lat]); }); return b; };
-    var contar = function (n) {
-      if (!totalEl) return;
-      totalEl.textContent = n; totalEl.classList.add('pop');
-      setTimeout(function () { totalEl.classList.remove('pop'); }, 300);
-    };
     var marcar = function (i) {
       listEl.querySelectorAll('.pm-item').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.i === i); });
       marc.forEach(function (m, j) { m.getElement().classList.toggle('is-on', j === i); });
@@ -177,7 +178,6 @@
       chipsEl.querySelectorAll('.pm-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.r === ativo)); });
       listEl.querySelectorAll('.pm-item').forEach(function (b) { b.parentNode.hidden = !!ativo && P[+b.dataset.i].reg !== ativo; });
       marc.forEach(function (m, j) { m.getElement().style.display = (!ativo || P[j].reg === ativo) ? '' : 'none'; });
-      contar(vis.length);
       if (vis.length && !semCamera) map.fitBounds(limites(vis), { padding: pad(), maxZoom: 10, duration: 1600 });
     };
 
@@ -198,7 +198,6 @@
         return '<li><button type="button" class="pm-item" data-i="' + i + '" style="--c:' + cor[p.reg] + ';--i:' + i + '">' +
           '<span class="pm-dot"></span><span><b>' + esc(p.nome) + '</b><small>' + esc(sub) + '</small></span></button></li>';
       }).join('');
-      contar(P.length);
 
       P.forEach(function (p, i) {
         var el = document.createElement('div');
@@ -257,7 +256,7 @@
     });
   }
 
-  window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: '0.1.0' };
+  window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: '1.0.0' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarTodos);
   else iniciarTodos();
 })();

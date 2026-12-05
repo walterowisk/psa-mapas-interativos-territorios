@@ -28,14 +28,14 @@ mapas/<nome-do-mapa>/
 Copie todo o conteúdo do `widget-elementor.html` do mapa e cole num widget **HTML** do Elementor.
 
 O widget carrega o código **e os pontos** deste repositório pelo [jsDelivr](https://www.jsdelivr.com),
-fixados numa versão (ex.: `@v0.1.0`). Nada precisa ser enviado ao WordPress.
+fixados numa versão do mapa (ex.: `@ubs-v1.0`). Nada precisa ser enviado ao WordPress.
 
 ## Como atualizar um mapa
 
 Este repositório é a única fonte dos dados. Para incluir, mudar ou remover pontos:
 
 1. Os pontos são alterados em `mapas/<nome>/dados.csv` e enviados ao repositório (commit).
-2. Crie uma release com a nova versão: *Releases → Draft a new release → tag* `vX.Y.Z` *(alvo: main) → Publish*.
+2. Crie uma release com a nova versão do mapa: *Releases → Draft a new release → tag* `<mapa>-vX.Y` *(alvo: main) → Publish*.
 3. No widget do Elementor, troque a versão antiga pela nova (*Localizar e substituir*, todas as ocorrências) e salve.
 
 Mudanças no repositório só aparecem no site depois do passo 3: o que está publicado nunca muda sozinho.
@@ -62,11 +62,15 @@ Atributos do `<div class="psa-mapa">`:
 | `data-csv-reserva` | outro endereço de CSV | opcional, usado se o principal falhar |
 | `data-cores` | `{"Marajó":"#471F27"}` | cor fixa por região |
 | `data-icone` | `cruz` ou `ponto` | símbolo dentro do pino |
+| `data-limites` | `[[-88,-38],[-28,12]]` | área máxima do zoom (-); padrão: Brasil e parte da América do Sul |
 
 ## Versões
 
-Cada versão publicada no site recebe uma tag (`v0.1.0`, `v0.2.0`…). O histórico de cada mapa fica
-no `NOTAS.md` da pasta dele.
+Cada mapa tem a própria sequência de versões, criada como release no GitHub só quando vai para o site:
+`ubs-v1.0`, `ubs-v1.1`… Cada widget fica preso à versão do seu mapa, então mudar um mapa (ou o código
+comum em `base/`) nunca altera os outros que já estão publicados. Enquanto um mapa está em ajustes,
+não há release: os commits guardam o histórico e a prévia mostra a versão em desenvolvimento.
+O histórico de cada mapa fica no `NOTAS.md` da pasta dele.
 
 ---
 Desenvolvimento: [walterweb.dev](https://walterweb.dev)
