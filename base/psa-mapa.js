@@ -137,6 +137,11 @@
         'CooperativeGesturesHandler.MobileHelpText': 'Use dois dedos para mover o mapa'
       }
     });
+    /* Acompanha o tamanho da caixa (CSS que carrega depois, abas e sanfonas do Elementor, giro do celular) */
+    if ('ResizeObserver' in window) {
+      var roMapa = new ResizeObserver(function () { map.resize(); });
+      roMapa.observe(root.querySelector('.pm-map'));
+    }
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.addControl(new maplibregl.FullscreenControl({ container: root.querySelector('.pm-map') }), 'top-right');
@@ -230,6 +235,7 @@
 
     var dados = obterDados(root);
     map.on('load', function () {
+      map.resize();
       var cred = root.querySelector('.maplibregl-ctrl-attrib');
       if (cred) { cred.classList.remove('maplibregl-compact-show'); cred.removeAttribute('open'); }
       pintarBase(map);
