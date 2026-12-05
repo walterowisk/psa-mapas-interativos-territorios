@@ -1,0 +1,87 @@
+/*!
+ * PSA · Mapas interativos dos territórios — estilos base
+ * Projeto Saúde e Alegria · https://saudeealegria.org.br
+ * Uso: ver README.md
+ */
+.psa-mapa{--creme:#FBF7ED;--marrom:#471F27;--vinho:#71323F;--teal:#0C5058;
+  font-family:"Red Hat Text",system-ui,sans-serif;color:var(--marrom);
+  display:grid;grid-template-columns:320px minmax(0,1fr);height:640px;max-width:1280px;margin:0 auto;
+  border-radius:18px;overflow:hidden;background:var(--creme);box-shadow:0 18px 50px -20px rgba(71,31,39,.45)}
+.psa-mapa *{box-sizing:border-box}
+
+/* ---------- painel lateral ---------- */
+.psa-mapa .pm-side{display:flex;flex-direction:column;min-height:0;border-right:1px solid rgba(71,31,39,.12)}
+.psa-mapa .pm-head{padding:22px 22px 14px}
+.psa-mapa .pm-head h3{font-family:Skranji,cursive;font-size:28px;line-height:1.05;margin:0 0 8px;color:var(--teal)}
+.psa-mapa .pm-head p{margin:0;font-size:15px;line-height:1.45;opacity:.9}
+.psa-mapa .pm-total{font-family:Skranji,cursive;font-size:40px;color:var(--vinho);line-height:1;margin-right:6px;display:inline-block;transition:transform .3s}
+.psa-mapa .pm-total.pop{transform:scale(1.25)}
+.psa-mapa .pm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 14px}
+.psa-mapa .pm-chip{font:500 13px "Red Hat Text",sans-serif;border:1.5px solid var(--c);color:var(--marrom);background:transparent;
+  border-radius:99px;padding:6px 11px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s,transform .2s}
+.psa-mapa .pm-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);transition:background .25s}
+.psa-mapa .pm-chip:hover{transform:translateY(-2px)}
+.psa-mapa .pm-chip[aria-pressed=true]{background:var(--c);color:#fff}
+.psa-mapa .pm-chip[aria-pressed=true]::before{background:#fff}
+.psa-mapa button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.psa-mapa .pm-list{list-style:none;margin:0;padding:0 12px 16px;overflow-y:auto;flex:1;scrollbar-width:thin}
+.psa-mapa .pm-item{display:grid;grid-template-columns:12px 1fr;gap:4px 12px;align-items:start;width:100%;text-align:left;
+  background:none;border:0;border-radius:12px;padding:10px;cursor:pointer;color:inherit;font:inherit;
+  transition:background .2s,transform .2s;animation:pm-in .5s both;animation-delay:calc(var(--i)*40ms)}
+.psa-mapa .pm-item:hover,.psa-mapa .pm-item.is-on{background:rgba(12,80,88,.08);transform:translateX(4px)}
+.psa-mapa .pm-dot{width:12px;height:12px;border-radius:50%;background:var(--c);margin-top:5px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.psa-mapa .pm-item b{font-weight:700;font-size:15px;display:block}
+.psa-mapa .pm-item small{font-size:13px;opacity:.75}
+.psa-mapa .pm-msg{padding:10px;font-size:14px;opacity:.75}
+@keyframes pm-in{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- mapa ---------- */
+.psa-mapa .pm-map{position:relative;min-height:0;background:#E9E4D6}
+.psa-mapa .pm-canvas{position:absolute;inset:0}
+.psa-mapa .pm-btns{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+.psa-mapa .pm-btn{font:700 13px "Red Hat Text",sans-serif;background:var(--creme);color:var(--teal);border:0;border-radius:99px;
+  padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,background .2s,color .2s}
+.psa-mapa .pm-btn:hover{transform:translateY(-2px)}
+.psa-mapa .pm-btn[aria-pressed=true]{background:var(--teal);color:var(--creme)}
+
+/* pino: queda + pulso */
+.psa-mapa .pm-pin{width:34px;height:44px;cursor:pointer}
+.psa-mapa .pm-drop{display:block;transform-origin:50% 100%;animation:pm-fall .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d);transition:transform .25s}
+.psa-mapa .pm-pin:hover .pm-drop,.psa-mapa .pm-pin.is-on .pm-drop{transform:scale(1.25)}
+.psa-mapa .pm-pin::after{content:"";position:absolute;left:50%;bottom:-2px;width:14px;height:6px;margin-left:-7px;border-radius:50%;
+  background:var(--c);opacity:.6;animation:pm-pulse 2.2s ease-out infinite;animation-delay:var(--d);z-index:-1}
+@keyframes pm-fall{from{opacity:0;transform:translateY(-40px) scale(.6)}}
+@keyframes pm-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(5);opacity:0}}
+
+/* balão (popup) */
+.psa-mapa .maplibregl-popup-content{background:var(--creme);border-radius:14px;padding:16px 18px 14px;box-shadow:0 12px 30px -10px rgba(71,31,39,.5);font-family:"Red Hat Text",sans-serif}
+.psa-mapa .maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--creme)}
+.psa-mapa .maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:var(--creme)}
+.psa-mapa .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:var(--creme)}
+.psa-mapa .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:var(--creme)}
+/* o tema do site estiliza todo <button>: zera isso dentro do mapa */
+.psa-mapa .maplibregl-popup-close-button,.psa-mapa .maplibregl-ctrl button{background-color:transparent!important;background-image:none;border:0!important;box-shadow:none!important;padding:0!important;min-height:0;letter-spacing:0;text-transform:none}
+.psa-mapa .maplibregl-ctrl-group{background:var(--creme)}
+.psa-mapa .maplibregl-popup-close-button{font-size:22px!important;line-height:1;width:30px;height:30px;color:var(--marrom)!important;border-radius:50%;top:4px;right:4px}
+.psa-mapa .maplibregl-popup-close-button:hover{background-color:rgba(71,31,39,.08)!important}
+.psa-mapa .maplibregl-ctrl-attrib{font-size:11px}
+.psa-mapa .pm-pop{animation:pm-in .35s both}
+.psa-mapa .pm-pop .reg{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:3px 9px;margin-bottom:8px}
+.psa-mapa .pm-pop h4{font-family:Skranji,cursive;font-size:21px;line-height:1.1;margin:0 0 8px;padding-right:18px;color:var(--marrom)}
+.psa-mapa .pm-pop dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.psa-mapa .pm-pop dt{opacity:.65}.psa-mapa .pm-pop dd{margin:0;font-weight:500}
+.psa-mapa .pm-pop p{margin:10px 0 0;font-size:14px;line-height:1.45}
+.psa-mapa .pm-pop img{display:block;width:100%;height:120px;object-fit:cover;border-radius:10px;margin:0 0 10px}
+.psa-mapa .pm-pop a{display:inline-block;margin-top:10px;font-weight:700;color:var(--teal)}
+
+/* ---------- celular / tablet ---------- */
+@media (max-width:860px){
+  .psa-mapa{grid-template-columns:1fr;height:auto}
+  .psa-mapa .pm-side{display:contents}
+  .psa-mapa .pm-head{order:1}.psa-mapa .pm-chips{order:2}
+  .psa-mapa .pm-map{order:3;height:440px}
+  .psa-mapa .pm-list{order:4;max-height:320px;padding-top:12px}
+  .psa-mapa .pm-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .psa-mapa .pm-chip{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.psa-mapa *,.psa-mapa *::before,.psa-mapa *::after{animation:none!important;transition:none!important}}

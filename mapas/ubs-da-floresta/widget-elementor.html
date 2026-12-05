@@ -1,0 +1,35 @@
+<!-- =====================================================================
+     PSA · Mapa UBS da Floresta — cole TODO este conteúdo num widget "HTML" do Elementor
+     Código: github.com/walterowisk/psa-mapas-interativos-territorios (versão v0.1.0)
+     Para atualizar o código: troque "@v0.1.0" pela nova versão nas duas linhas do jsDelivr.
+     ===================================================================== -->
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/walterowisk/psa-mapas-interativos-territorios@v0.1.0/base/psa-mapa.css" rel="stylesheet">
+
+<!-- data-csv: endereço do CSV na Biblioteca de Mídia (é o que a equipe atualiza).
+     data-csv-reserva: cópia no GitHub, usada só se o arquivo do WordPress falhar. -->
+<div class="psa-mapa"
+     data-csv="/wp-content/uploads/mapas/ubs-da-floresta.csv"
+     data-csv-reserva="https://cdn.jsdelivr.net/gh/walterowisk/psa-mapas-interativos-territorios@v0.1.0/mapas/ubs-da-floresta/dados.csv"
+     data-cores='{"Marajó":"#471F27","Baixo Arapiuns":"#71323F","Médio Arapiuns":"#C8862A","Alto Arapiuns":"#5E8C3A","Médio/Alto Tapajós":"#0C5058"}'
+     data-icone="cruz">
+  <aside class="pm-side">
+    <div class="pm-head">
+      <h3>UBS da Floresta</h3>
+      <p><span class="pm-total">15</span>Unidades Básicas de Saúde entregues em comunidades do Tapajós, do Arapiuns e do Marajó.</p>
+    </div>
+    <div class="pm-chips" role="group" aria-label="Filtrar por região"></div>
+    <ul class="pm-list"><li class="pm-msg">Carregando unidades…</li></ul>
+  </aside>
+  <div class="pm-map">
+    <div class="pm-canvas" aria-label="Mapa das UBS da Floresta"></div>
+    <div class="pm-btns">
+      <button class="pm-btn pm-todas" type="button">Ver todas</button>
+      <button class="pm-btn pm-sat" type="button" aria-pressed="false">Satélite</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/walterowisk/psa-mapas-interativos-territorios@v0.1.0/base/psa-mapa.js"></script>
+<!-- ===================== FIM DO WIDGET ===================== -->
