@@ -5,7 +5,7 @@
  */
 .psa-mapa{--creme:#FBF7ED;--marrom:#471F27;--vinho:#71323F;--teal:#0C5058;
   font-family:"Red Hat Text",system-ui,sans-serif;color:var(--marrom);
-  display:grid;grid-template-columns:clamp(260px,28vw,320px) minmax(0,1fr);height:680px;max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:clamp(260px,28vw,320px) minmax(0,1fr);transition:grid-template-columns .45s cubic-bezier(.4,0,.2,1);height:680px;max-width:1280px;margin:0 auto;
   border-radius:18px;overflow:hidden;background:var(--creme);box-shadow:0 18px 50px -20px rgba(71,31,39,.45)}
 .psa-mapa *{box-sizing:border-box}
 /* o tema do site estiliza todo <button>: neutraliza dentro do mapa */
@@ -13,7 +13,17 @@
 .psa-mapa .pm-item{width:100%;white-space:normal}
 
 /* ---------- painel lateral ---------- */
-.psa-mapa .pm-side{display:flex;flex-direction:column;min-height:0;border-right:1px solid rgba(71,31,39,.12)}
+.psa-mapa .pm-side{display:flex;flex-direction:column;min-height:0;overflow:hidden;border-right:1px solid rgba(71,31,39,.12);transition:opacity .3s}
+.psa-mapa .pm-side>*{min-width:260px}
+/* painel recolhível (desktop e tablet na horizontal) */
+.psa-mapa.is-recolhido{grid-template-columns:0px minmax(0,1fr)}
+.psa-mapa.is-recolhido .pm-side{opacity:0;border-right-color:transparent;pointer-events:none}
+.psa-mapa .pm-recolher{position:absolute;left:0;top:50%;z-index:3;transform:translateY(-50%);width:26px;height:58px;display:grid;place-items:center;
+  padding:0!important;margin:0;min-height:0;border:0!important;border-radius:0 12px 12px 0;background:var(--creme)!important;color:var(--teal)!important;
+  box-shadow:4px 0 14px rgba(0,0,0,.18);cursor:pointer;transition:width .2s}
+.psa-mapa .pm-recolher:hover{width:32px}
+.psa-mapa .pm-recolher svg{transition:transform .45s}
+.psa-mapa.is-recolhido .pm-recolher svg{transform:rotate(180deg)}
 .psa-mapa .pm-head{padding:22px 22px 14px}
 .psa-mapa .pm-head h3{font-family:Skranji,cursive;font-size:28px;line-height:1.05;margin:0 0 8px;color:var(--teal)}
 .psa-mapa .pm-head p{margin:0;font-size:15px;line-height:1.45;opacity:.9}
@@ -79,8 +89,21 @@
 .psa-mapa .pm-pop a{display:inline-block;margin-top:10px;font-weight:700;color:var(--teal)}
 
 /* ---------- celular / tablet ---------- */
+/* tela cheia: desktop e tablet na horizontal mantêm painel + mapa (painel continua recolhível) */
+.psa-mapa:fullscreen{max-width:none;width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}
+.psa-mapa:-webkit-full-screen{max-width:none;width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}
+.psa-mapa.maplibregl-pseudo-fullscreen{max-width:none;width:100%!important;height:100%!important;margin:0;border-radius:0;box-shadow:none;z-index:99999}
 @media (max-width:860px){
   .psa-mapa{display:flex;flex-direction:column;height:auto}
+  .psa-mapa .pm-recolher{display:none}
+  .psa-mapa.is-recolhido .pm-side{opacity:1;pointer-events:auto}
+  /* celular em tela cheia: só o mapa, como antes */
+  .psa-mapa:fullscreen .pm-head,.psa-mapa:fullscreen .pm-chips,.psa-mapa:fullscreen .pm-list{display:none}
+  .psa-mapa:fullscreen .pm-map{flex:1 1 auto;height:auto}
+  .psa-mapa:-webkit-full-screen .pm-head,.psa-mapa:-webkit-full-screen .pm-chips,.psa-mapa:-webkit-full-screen .pm-list{display:none}
+  .psa-mapa:-webkit-full-screen .pm-map{flex:1 1 auto;height:auto}
+  .psa-mapa.maplibregl-pseudo-fullscreen .pm-head,.psa-mapa.maplibregl-pseudo-fullscreen .pm-chips,.psa-mapa.maplibregl-pseudo-fullscreen .pm-list{display:none}
+  .psa-mapa.maplibregl-pseudo-fullscreen .pm-map{flex:1 1 auto;height:auto}
   .psa-mapa .pm-side{display:contents}
   .psa-mapa .pm-head{order:1;padding:20px 18px 10px}
   .psa-mapa .pm-chips{order:2;padding:0 18px 14px}

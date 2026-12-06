@@ -144,7 +144,8 @@
     }
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-    map.addControl(new maplibregl.FullscreenControl({ container: root.querySelector('.pm-map') }), 'top-right');
+    /* Tela cheia amplia o conjunto (painel + mapa); no celular o CSS mostra só o mapa */
+    map.addControl(new maplibregl.FullscreenControl({ container: root }), 'top-right');
 
     var pad = function () { return window.innerWidth < 860 ? 40 : 70; };
     var limites = function (itens) { var b = new maplibregl.LngLatBounds(); itens.forEach(function (p) { b.extend([p.lng, p.lat]); }); return b; };
@@ -225,6 +226,18 @@
     listEl.addEventListener('click', function (e) { var b = e.target.closest('.pm-item'); if (b) abrir(+b.dataset.i); });
     var btnTodas = root.querySelector('.pm-todas');
     if (btnTodas) btnTodas.addEventListener('click', function () { ativo = null; filtrar(null); });
+
+    /* Botão para recolher / abrir o painel lateral */
+    var recolher = document.createElement('button');
+    recolher.type = 'button'; recolher.className = 'pm-recolher';
+    recolher.setAttribute('aria-expanded', 'true'); recolher.setAttribute('aria-label', 'Recolher painel');
+    recolher.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    recolher.addEventListener('click', function () {
+      var fechado = root.classList.toggle('is-recolhido');
+      recolher.setAttribute('aria-expanded', String(!fechado));
+      recolher.setAttribute('aria-label', fechado ? 'Abrir painel' : 'Recolher painel');
+    });
+    root.querySelector('.pm-map').appendChild(recolher);
 
     var satBtn = root.querySelector('.pm-sat');
     if (satBtn) satBtn.addEventListener('click', function () {

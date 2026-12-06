@@ -52,6 +52,14 @@ Mudanças no repositório só aparecem no site depois do passo 3: o que está pu
 | `link` | não | botão "Saiba mais" |
 | *qualquer outra* | não | aparece no balão; o cabeçalho vira o rótulo (ex.: `Município`, `Inaugurada em`) |
 
+## Recursos
+
+- Filtros por região, lista lateral e balões com as colunas do CSV
+- Botão **Satélite** (imagens Esri) e **Ver todas**
+- Painel lateral recolhível pela seta na borda do mapa (desktop e tablet na horizontal, inclusive em tela cheia)
+- Zoom (-) limitado à área definida em `data-limites`
+- O mapa só é criado quando chega perto da tela
+
 ## Opções do widget
 
 Atributos do `<div class="psa-mapa">`:
