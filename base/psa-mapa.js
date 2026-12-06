@@ -157,13 +157,12 @@
     var balao = function (p) {
       var h = '<div class="pm-pop" style="--c:' + cor[p.reg] + '">';
       if (p.foto && urlOk(p.foto)) h += '<img src="' + esc(p.foto) + '" alt="" loading="lazy">';
-      h += '<h4>' + esc(p.nome) + '</h4>';
+      h += '<h4>' + esc(p.nome) + '</h4><span class="reg">' + esc(p.reg) + '</span>';
       if (p.info.length) {
         h += '<dl>' + p.info.map(function (x) { return '<dt>' + esc(x.rot) + '</dt><dd>' + esc(x.val) + '</dd>'; }).join('') + '</dl>';
       }
       if (p.txt) h += '<p>' + esc(p.txt) + '</p>';
       if (p.link && urlOk(p.link)) h += '<a href="' + esc(p.link) + '">Saiba mais →</a>';
-      h += '<span class="reg">' + esc(p.reg) + '</span>';
       return h + '</div>';
     };
 

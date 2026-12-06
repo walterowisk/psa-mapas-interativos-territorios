@@ -80,8 +80,8 @@
 .psa-mapa .maplibregl-popup-close-button:hover{background-color:rgba(71,31,39,.08)!important}
 .psa-mapa .maplibregl-ctrl-attrib{font-size:11px}
 .psa-mapa .pm-pop{animation:pm-in .35s both}
-.psa-mapa .pm-pop .reg{display:table;font-size:12px;font-weight:400;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px;margin-top:12px}
-.psa-mapa .pm-pop h4{font-family:Skranji,cursive;font-size:20px;line-height:1.1;text-transform:uppercase;margin:0 0 8px;padding-right:18px;color:var(--marrom)}
+.psa-mapa .pm-pop .reg{display:table;font-size:12px;font-weight:400;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px;margin:0 0 10px}
+.psa-mapa .pm-pop h4{font-family:"Red Hat Text",system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;text-transform:none;letter-spacing:0;margin:0 0 6px;padding-right:18px;color:var(--marrom)}
 .psa-mapa .pm-pop dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
 .psa-mapa .pm-pop dt{opacity:.65}.psa-mapa .pm-pop dd{margin:0;font-weight:500}
 .psa-mapa .pm-pop p{margin:10px 0 0;font-size:14px;line-height:1.45}
