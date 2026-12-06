@@ -62,6 +62,13 @@ Mudanças no repositório só aparecem no site depois do passo 3: o que está pu
 - Busca por nome na lista (quando o widget tem o campo `pm-busca`)
 - O mapa só é criado quando chega perto da tela
 
+## Vários mapas na mesma página
+
+Cada mapa vai no seu próprio widget HTML, cada um com a sua versão. Cada cópia do `psa-mapa.js`
+assume só o mapa do widget em que está (a partir do motor 1.2.0), então versões diferentes convivem
+na mesma página. Não junte dois mapas no mesmo widget, e não deixe plugins de otimização
+(WP Rocket: *Combinar JavaScript* / *Atrasar JavaScript*) moverem esses scripts de lugar.
+
 ## Opções do widget
 
 Atributos do `<div class="psa-mapa">`:

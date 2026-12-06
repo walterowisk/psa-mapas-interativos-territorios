@@ -340,10 +340,11 @@
   }
 
   /* Cria cada mapa só quando ele chega perto da tela (economiza dados e processamento) */
-  function iniciarTodos() {
+  function iniciarTodos(escopo) {
     if (typeof maplibregl === 'undefined') { console.error('[psa-mapa] MapLibre GL JS não foi carregado.'); return; }
-    document.querySelectorAll('.psa-mapa:not([data-pm-ok])').forEach(function (root) {
+    (escopo || document).querySelectorAll('.psa-mapa:not([data-pm-ok])').forEach(function (root) {
       root.setAttribute('data-pm-ok', '');
+      root.setAttribute('data-pm-motor', VERSAO);
       if (!('IntersectionObserver' in window)) return iniciar(root);
       var obs = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { obs.disconnect(); iniciar(root); }
@@ -352,7 +353,18 @@
     });
   }
 
-  window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: '1.1.0' };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarTodos);
-  else iniciarTodos();
+  var VERSAO = '1.2.0';
+  window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: VERSAO };
+
+  /* Cada cópia deste arquivo assume só o mapa do próprio widget (o elemento onde o <script> está),
+     na hora em que é lida. Assim, vários mapas com versões diferentes convivem na mesma página. */
+  var script = document.currentScript;
+  var widget = script && script.parentElement;
+  if (widget && widget !== document.head && widget !== document.body && widget.querySelector('.psa-mapa:not([data-pm-ok])')) {
+    iniciarTodos(widget);
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { iniciarTodos(document); });
+  } else {
+    iniciarTodos(document);
+  }
 })();
