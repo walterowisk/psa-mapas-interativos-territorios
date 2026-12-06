@@ -289,6 +289,13 @@
     var filtrar = function (r, semCamera) { ativo = (r && ativo !== r) ? r : null; aplicar(semCamera); };
     var filtrarSit = function (st) { sitAtiva = (st && sitAtiva !== st) ? st : null; aplicar(); };
 
+    /* Lateral cheia (painel + filtros): se sobrar pouco espaço para a lista, a lateral inteira rola */
+    var ajustarLateral = function () {
+      root.classList.remove('pm-rolar-tudo');
+      if (window.innerWidth > 860 && listEl.clientHeight < 200) root.classList.add('pm-rolar-tudo');
+    };
+    window.addEventListener('resize', ajustarLateral);
+
     /* Ordem da lista: maior valor primeiro ou alfabética */
     var ordenar = function () {
       var itens = Array.prototype.slice.call(listEl.querySelectorAll('.pm-item')).map(function (b) { return b.parentNode; });
@@ -340,6 +347,7 @@
           (bolhas ? '<span class="pm-val">' + fmt(p.valor) + '</span>' : '') + '</button></li>';
       }).join('');
       if (bolhas) ordenar();
+      ajustarLateral();
 
       P.forEach(function (p, i) {
         var el = document.createElement('div');

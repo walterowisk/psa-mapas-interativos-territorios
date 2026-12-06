@@ -111,6 +111,10 @@
 .psa-mapa .pm-barra-leg i{width:10px;height:10px;border-radius:3px;background:var(--marrom)}
 .psa-mapa .pm-barra-leg .is-andamento i{background:repeating-linear-gradient(135deg,var(--marrom) 0 2px,rgba(71,31,39,.3) 2px 4px)}
 
+/* lateral que rola por inteiro quando o painel ocupa muito espaço */
+.psa-mapa.pm-rolar-tudo .pm-side{overflow-y:auto;scrollbar-width:thin}
+.psa-mapa.pm-rolar-tudo .pm-list{flex:none;overflow:visible}
+
 /* filtros de situação e ordem da lista */
 .psa-mapa .pm-situacoes{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 12px}
 .psa-mapa .pm-chip.is-andamento::before{background:transparent!important;border:2px dashed var(--c);width:7px;height:7px}
