@@ -25,7 +25,7 @@
 .psa-mapa .pm-recolher svg{transition:transform .45s}
 .psa-mapa.is-recolhido .pm-recolher svg{transform:rotate(180deg)}
 .psa-mapa .pm-head{padding:22px 22px 14px}
-.psa-mapa .pm-head h3{font-family:Skranji,cursive;font-size:28px;line-height:1.05;margin:0 0 8px;color:var(--teal)}
+.psa-mapa .pm-head h3{font-family:Skranji,cursive;font-size:28px;font-weight:400!important;line-height:1.05;margin:0 0 8px;color:var(--teal)}
 .psa-mapa .pm-head p{margin:0;font-size:15px;line-height:1.45;opacity:.9}
 .psa-mapa .pm-total{font-family:Skranji,cursive;font-size:40px;color:var(--vinho);line-height:1;margin-right:6px;display:inline-block}
 .psa-mapa .pm-ast{display:inline-block;font-size:.55em;line-height:1;vertical-align:top;position:static;margin-left:2px}
@@ -81,7 +81,7 @@
 .psa-mapa .maplibregl-ctrl-attrib{font-size:11px}
 .psa-mapa .pm-pop{animation:pm-in .35s both}
 .psa-mapa .pm-pop .reg{display:table;font-size:12px;font-weight:400;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px;margin:0 0 10px}
-.psa-mapa .pm-pop h4{font-family:"Red Hat Text",system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;text-transform:none;letter-spacing:0;margin:0 0 6px;padding-right:18px;color:var(--marrom)}
+.psa-mapa .pm-pop h4{font-family:"Red Hat Text",system-ui,sans-serif;font-size:18px;font-weight:600;line-height:1.2;text-transform:none;letter-spacing:0;margin:0 0 6px;padding-right:18px;color:var(--marrom)}
 .psa-mapa .pm-pop dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
 .psa-mapa .pm-pop dt{opacity:.65}.psa-mapa .pm-pop dd{margin:0;font-weight:500}
 .psa-mapa .pm-pop p{margin:10px 0 0;font-size:14px;line-height:1.45}
@@ -113,6 +113,7 @@
 @media (max-width:480px){
   .psa-mapa{border-radius:14px}
   .psa-mapa .pm-head h3{font-size:24px}
+  .psa-mapa .pm-pop h4{font-size:16px}
   .psa-mapa .pm-total{font-size:34px}
   .psa-mapa .pm-chip{font-size:12px;padding:5px 9px}
   .psa-mapa .pm-btn{font-size:12px;padding:8px 12px}

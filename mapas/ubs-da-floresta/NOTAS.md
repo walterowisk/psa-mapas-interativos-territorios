@@ -16,7 +16,7 @@ basta criar uma coluna nova no CSV: o cabeçalho vira o rótulo.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| ubs-v1.0 | (a publicar) | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap. Nome corrigido para "UBS Barro Alto". Total fixo (15*, até agosto de 2026). Botões no topo, mapa padrão sem satélite. Zoom (-) limitado ao Brasil e parte da América do Sul. Ajustes de layout no celular. Balão: título em Red Hat Text 700 (20px), região logo abaixo do título (peso 400). Altura do mapa 680px. Painel lateral recolhível (desktop e tablet na horizontal), também em tela cheia |
+| ubs-v1.0 | (a publicar) | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap. Nome corrigido para "UBS Barro Alto". Total fixo (15*, até agosto de 2026). Botões no topo, mapa padrão sem satélite. Zoom (-) limitado ao Brasil e parte da América do Sul. Ajustes de layout no celular. Balão: título em Red Hat Text 600 (18px; 16px no celular), região logo abaixo do título (peso 400). Título do painel: "Mapa Interativo UBS da Floresta" (Skranji 400). Altura do mapa 680px. Painel lateral recolhível (desktop e tablet na horizontal), também em tela cheia |
 
 ## Pendências
 
