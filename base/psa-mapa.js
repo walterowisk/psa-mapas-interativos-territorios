@@ -7,7 +7,9 @@
  *   data-csv           endereço do CSV principal (ex.: Biblioteca de Mídia do WordPress)
  *   data-csv-reserva   endereço usado se o principal falhar (ex.: cópia no GitHub via jsDelivr)
  *   data-cores         JSON { "Região": "#cor" } — regiões sem cor usam a paleta PSA
- *   data-icone         "cruz" (padrão) ou "ponto"
+ *   data-icone         "cruz" (padrão), "ponto" ou "antena"
+ *   data-cor           cor única dos pinos quando o CSV não tem coluna de região
+ *   data-agrupar       "sim" agrupa pinos próximos em círculos com o número de pontos
  *   data-limites       JSON [[oeste,sul],[leste,norte]] — área máxima de navegação (padrão: Brasil)
  * Colunas reconhecidas no CSV: nome, latitude, longitude, regiao, texto, foto, link.
  * Qualquer outra coluna aparece no balão usando o próprio cabeçalho como rótulo
@@ -24,7 +26,8 @@
   var LIMITES = [[-88, -38], [-28, 12]];
   var ICONES = {
     cruz: '<path d="M14.5 10h5v4.5H24v5h-4.5V24h-5v-4.5H10v-5h4.5z" fill="#FBF7ED"/>',
-    ponto: '<circle cx="17" cy="17" r="5.5" fill="#FBF7ED"/>'
+    ponto: '<circle cx="17" cy="17" r="5.5" fill="#FBF7ED"/>',
+    antena: '<g fill="none" stroke="#FBF7ED" stroke-width="2.2" stroke-linecap="round"><path d="M10.6 14.6a9 9 0 0 1 12.8 0"/><path d="M13.3 17.6a5.2 5.2 0 0 1 7.4 0"/></g><circle cx="17" cy="21" r="2.2" fill="#FBF7ED"/>'
   };
 
   var esc = function (s) {
@@ -73,7 +76,7 @@
     var v = function (r, j) { return j > -1 && r[j] != null ? String(r[j]).trim() : ''; };
     return linhas.map(function (r) {
       return {
-        nome: v(r, C.nome), lat: num(v(r, C.lat)), lng: num(v(r, C.lng)), reg: v(r, C.reg) || 'Outros',
+        nome: v(r, C.nome), lat: num(v(r, C.lat)), lng: num(v(r, C.lng)), reg: v(r, C.reg),
         txt: v(r, C.txt), foto: v(r, C.foto), link: v(r, C.link),
         info: extras.map(function (x) { return { rot: x.rot, val: v(r, x.j) }; }).filter(function (x) { return x.val; })
       };
@@ -125,7 +128,10 @@
     try { if (root.getAttribute('data-limites')) limitesMapa = JSON.parse(root.getAttribute('data-limites')); } catch (e) { console.warn('[psa-mapa] data-limites inválido'); }
     var CORES = {};
     try { CORES = JSON.parse(root.getAttribute('data-cores') || '{}'); } catch (e) { console.warn('[psa-mapa] data-cores inválido'); }
-    var P = [], marc = [], ativo = null, popup = null, cor = {};
+    var corUnica = root.getAttribute('data-cor') || PALETA[0];
+    var agrupar = root.getAttribute('data-agrupar') === 'sim';
+    var busca = root.querySelector('.pm-busca');
+    var P = [], marc = [], ativo = null, popup = null, cor = {}, termo = '', naTela = {};
 
     var map = new maplibregl.Map({
       container: root.querySelector('.pm-canvas'), style: ESTILO,
@@ -157,7 +163,8 @@
     var balao = function (p) {
       var h = '<div class="pm-pop" style="--c:' + cor[p.reg] + '">';
       if (p.foto && urlOk(p.foto)) h += '<img src="' + esc(p.foto) + '" alt="" loading="lazy">';
-      h += '<h4>' + esc(p.nome) + '</h4><span class="reg">' + esc(p.reg) + '</span>';
+      h += '<h4>' + esc(p.nome) + '</h4>';
+      if (p.reg) h += '<span class="reg">' + esc(p.reg) + '</span>';
       if (p.info.length) {
         h += '<dl>' + p.info.map(function (x) { return '<dt>' + esc(x.rot) + '</dt><dd>' + esc(x.val) + '</dd>'; }).join('') + '</dl>';
       }
@@ -174,7 +181,36 @@
         .setLngLat([p.lng, p.lat]).setHTML(balao(p)).addTo(map);
       popup.on('close', function () { marcar(-1); });
       marcar(i);
-      map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 10.5), speed: 1.1, curve: 1.5, essential: true });
+      map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), agrupar ? 12 : 10.5), speed: 1.1, curve: 1.5, essential: true });
+    };
+
+    /* Pontos como GeoJSON (usado no agrupamento) */
+    var colecao = function (itens) {
+      return { type: 'FeatureCollection', features: itens.map(function (p) {
+        return { type: 'Feature', properties: { i: p.i }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+      }) };
+    };
+
+    /* Com agrupamento, só os pinos fora de grupos ficam no mapa */
+    var sincronizar = function () {
+      if (!agrupar || !map.getSource('pm-pontos')) return;
+      var agora = {};
+      map.querySourceFeatures('pm-pontos').forEach(function (f) { if (!f.properties.cluster) agora[f.properties.i] = true; });
+      Object.keys(naTela).forEach(function (k) { if (!agora[k]) { marc[k].remove(); delete naTela[k]; } });
+      Object.keys(agora).forEach(function (k) { if (!naTela[k] && marc[k]) { marc[k].addTo(map); naTela[k] = true; } });
+    };
+
+    /* Lista: respeita o filtro de região e a busca por nome */
+    var atualizarLista = function () {
+      var n = 0;
+      listEl.querySelectorAll('.pm-item').forEach(function (b) {
+        var p = P[+b.dataset.i];
+        var esconder = (!!ativo && p.reg !== ativo) || (!!termo && norm(p.nome).indexOf(termo) < 0);
+        b.parentNode.hidden = esconder; if (!esconder) n++;
+      });
+      var vazio = listEl.querySelector('.pm-vazio');
+      if (!n && !vazio) listEl.insertAdjacentHTML('beforeend', '<li class="pm-msg pm-vazio">Nenhum resultado.</li>');
+      if (n && vazio) vazio.remove();
     };
 
     var filtrar = function (r, semCamera) {
@@ -182,8 +218,9 @@
       if (popup) popup.remove();
       var vis = P.filter(function (p) { return !ativo || p.reg === ativo; });
       chipsEl.querySelectorAll('.pm-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.r === ativo)); });
-      listEl.querySelectorAll('.pm-item').forEach(function (b) { b.parentNode.hidden = !!ativo && P[+b.dataset.i].reg !== ativo; });
-      marc.forEach(function (m, j) { m.getElement().style.display = (!ativo || P[j].reg === ativo) ? '' : 'none'; });
+      atualizarLista();
+      if (agrupar) { if (map.getSource('pm-pontos')) map.getSource('pm-pontos').setData(colecao(vis)); }
+      else marc.forEach(function (m, j) { m.getElement().style.display = (!ativo || P[j].reg === ativo) ? '' : 'none'; });
       if (vis.length && !semCamera) map.fitBounds(limites(vis), { padding: pad(), maxZoom: 10, duration: 1600 });
     };
 
@@ -193,36 +230,62 @@
       P.forEach(function (p) { if (regs.indexOf(p.reg) < 0) regs.push(p.reg); });
       var fixas = Object.keys(CORES).filter(function (r) { return regs.indexOf(r) > -1; });
       regs = fixas.concat(regs.filter(function (r) { return fixas.indexOf(r) < 0; }));
-      regs.forEach(function (r, k) { cor[r] = CORES[r] || PALETA[k % PALETA.length]; });
+      regs.forEach(function (r, k) { cor[r] = r ? (CORES[r] || PALETA[k % PALETA.length]) : corUnica; });
+      P.forEach(function (p, i) { p.i = i; });
 
-      chipsEl.innerHTML = regs.length < 2 ? '' : regs.map(function (r) {
+      chipsEl.innerHTML = (regs.length < 2 || !regs[0]) ? '' : regs.map(function (r) {
         var n = P.filter(function (p) { return p.reg === r; }).length;
         return '<button type="button" class="pm-chip" aria-pressed="false" data-r="' + esc(r) + '" style="--c:' + cor[r] + '">' + esc(r) + ' (' + n + ')</button>';
       }).join('');
       listEl.innerHTML = P.map(function (p, i) {
-        var sub = p.info.length ? p.info[0].val + ' · ' + p.reg : p.reg;
-        return '<li><button type="button" class="pm-item" data-i="' + i + '" style="--c:' + cor[p.reg] + ';--i:' + i + '">' +
-          '<span class="pm-dot"></span><span><b>' + esc(p.nome) + '</b><small>' + esc(sub) + '</small></span></button></li>';
+        var sub = [p.info.length ? p.info[0].val : '', p.reg].filter(Boolean).join(' · ');
+        return '<li><button type="button" class="pm-item" data-i="' + i + '" style="--c:' + cor[p.reg] + ';--i:' + Math.min(i, 20) + '">' +
+          '<span class="pm-dot"></span><span><b>' + esc(p.nome) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button></li>';
       }).join('');
 
       P.forEach(function (p, i) {
         var el = document.createElement('div');
         el.className = 'pm-pin';
         el.style.setProperty('--c', cor[p.reg]);
-        el.style.setProperty('--d', (i * 70) + 'ms');
+        el.style.setProperty('--d', Math.min(i * 70, 1200) + 'ms');
         el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', p.nome);
         el.innerHTML = '<svg class="pm-drop" viewBox="0 0 34 44" width="34" height="44" aria-hidden="true">' +
           '<path d="M17 43C17 43 3 27.5 3 17a14 14 0 0 1 28 0c0 10.5-14 26-14 26z" fill="' + cor[p.reg] + '" stroke="#FBF7ED" stroke-width="2.5"/>' +
           icone + '</svg>';
         el.addEventListener('click', function (e) { e.stopPropagation(); abrir(i); });
         el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(i); } });
-        marc.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(map));
+        var m = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]);
+        if (!agrupar) m.addTo(map);
+        marc.push(m);
       });
+
+      if (agrupar) {
+        map.addSource('pm-pontos', { type: 'geojson', data: colecao(P), cluster: true, clusterRadius: 46, clusterMaxZoom: 10 });
+        map.addLayer({ id: 'pm-grupos', type: 'circle', source: 'pm-pontos', filter: ['has', 'point_count'],
+          paint: { 'circle-color': corUnica, 'circle-opacity': .92, 'circle-stroke-color': '#FBF7ED', 'circle-stroke-width': 3,
+            'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 30, 26] } });
+        map.addLayer({ id: 'pm-grupos-num', type: 'symbol', source: 'pm-pontos', filter: ['has', 'point_count'],
+          layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-allow-overlap': true },
+          paint: { 'text-color': '#FBF7ED' } });
+        map.on('click', 'pm-grupos', function (e) {
+          var f = e.features[0];
+          map.getSource('pm-pontos').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) {
+            map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3, duration: 700 });
+          });
+        });
+        map.on('mouseenter', 'pm-grupos', function () { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', 'pm-grupos', function () { map.getCanvas().style.cursor = ''; });
+        map.on('moveend', sincronizar);
+        map.on('sourcedata', function (e) { if (e.sourceId === 'pm-pontos' && e.isSourceLoaded) sincronizar(); });
+        /* depois da primeira leva, pinos que voltam ao mapa não repetem a queda */
+        setTimeout(function () { root.classList.add('pm-sem-queda'); }, 2500);
+      }
       map.fitBounds(limites(P), { padding: pad(), duration: 2600, essential: true });
     };
 
     chipsEl.addEventListener('click', function (e) { var c = e.target.closest('.pm-chip'); if (c) filtrar(c.dataset.r); });
     listEl.addEventListener('click', function (e) { var b = e.target.closest('.pm-item'); if (b) abrir(+b.dataset.i); });
+    if (busca) busca.addEventListener('input', function () { termo = norm(busca.value); atualizarLista(); });
     var btnTodas = root.querySelector('.pm-todas');
     if (btnTodas) btnTodas.addEventListener('click', function () { ativo = null; filtrar(null); });
 
@@ -275,7 +338,7 @@
     });
   }
 
-  window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: '1.0.0' };
+  window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: '1.1.0' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarTodos);
   else iniciarTodos();
 })();

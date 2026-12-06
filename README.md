@@ -9,6 +9,7 @@ feitos com [MapLibre GL JS](https://maplibre.org) e mapa base do [OpenFreeMap](h
 | Mapa | Pasta | Prévia |
 |---|---|---|
 | UBS da Floresta | [`mapas/ubs-da-floresta`](mapas/ubs-da-floresta) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/ubs-da-floresta/) |
+| Internet via Satélite | [`mapas/internet-via-satelite`](mapas/internet-via-satelite) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/internet-via-satelite/) |
 
 ## Estrutura
 
@@ -58,6 +59,7 @@ Mudanças no repositório só aparecem no site depois do passo 3: o que está pu
 - Botão **Satélite** (imagens Esri) e **Ver todas**
 - Painel lateral recolhível pela seta na borda do mapa (desktop e tablet na horizontal, inclusive em tela cheia)
 - Zoom (-) limitado à área definida em `data-limites`
+- Busca por nome na lista (quando o widget tem o campo `pm-busca`)
 - O mapa só é criado quando chega perto da tela
 
 ## Opções do widget
@@ -69,7 +71,9 @@ Atributos do `<div class="psa-mapa">`:
 | `data-csv` | endereço jsDelivr do `dados.csv` | de onde vêm os pontos |
 | `data-csv-reserva` | outro endereço de CSV | opcional, usado se o principal falhar |
 | `data-cores` | `{"Marajó":"#471F27"}` | cor fixa por região |
-| `data-icone` | `cruz` ou `ponto` | símbolo dentro do pino |
+| `data-icone` | `cruz`, `ponto` ou `antena` | símbolo dentro do pino |
+| `data-cor` | `#0C5058` | cor única dos pinos quando o CSV não tem `regiao` |
+| `data-agrupar` | `sim` | agrupa pinos próximos em círculos com o número de pontos |
 | `data-limites` | `[[-88,-38],[-28,12]]` | área máxima do zoom (-); padrão: Brasil e parte da América do Sul |
 
 ## Versões

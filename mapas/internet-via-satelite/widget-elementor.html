@@ -1,0 +1,36 @@
+<!-- =====================================================================
+     PSA · Mapa Internet via Satélite — cole TODO este conteúdo num widget "HTML" do Elementor
+     Código: github.com/walterowisk/psa-mapas-interativos-territorios (versão internet-v1.0)
+     Para atualizar: troque "@internet-v1.0" pela nova versão em todas as ocorrências
+     (use Localizar e substituir). Os pontos vêm do dados.csv desta mesma versão.
+     ===================================================================== -->
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/walterowisk/psa-mapas-interativos-territorios@internet-v1.0/base/psa-mapa.css" rel="stylesheet">
+
+<div class="psa-mapa"
+     data-csv="https://cdn.jsdelivr.net/gh/walterowisk/psa-mapas-interativos-territorios@internet-v1.0/mapas/internet-via-satelite/dados.csv"
+     data-cor="#0C5058"
+     data-icone="antena"
+     data-agrupar="sim">
+  <aside class="pm-side">
+    <div class="pm-head">
+      <h3>Mapa Interativo<br>Internet via Satélite</h3>
+      <p>Instalação de internet banda larga para comunidades indígenas, quilombolas, extrativistas e ribeirinhas da Amazônia.</p>
+      <small class="pm-nota">Dados atualizados até agosto de 2026.</small>
+    </div>
+    <div class="pm-chips" role="group" aria-label="Filtrar por região"></div>
+    <input class="pm-busca" type="search" placeholder="Buscar comunidade…" aria-label="Buscar comunidade">
+    <ul class="pm-list"><li class="pm-msg">Carregando pontos…</li></ul>
+  </aside>
+  <div class="pm-map">
+    <div class="pm-canvas" aria-label="Mapa das instalações de internet via satélite"></div>
+    <div class="pm-btns">
+      <button class="pm-btn pm-todas" type="button">Ver todas</button>
+      <button class="pm-btn pm-sat" type="button" aria-pressed="false">Satélite</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/walterowisk/psa-mapas-interativos-territorios@internet-v1.0/base/psa-mapa.js"></script>
+<!-- ===================== FIM DO WIDGET ===================== -->

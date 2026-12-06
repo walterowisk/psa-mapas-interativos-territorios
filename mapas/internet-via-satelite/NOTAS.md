@@ -1,0 +1,24 @@
+# Internet via Satélite
+
+Mapa das instalações de internet banda larga via satélite em comunidades indígenas, quilombolas,
+extrativistas e ribeirinhas da Amazônia.
+
+- **Dados:** `dados.csv` (186 pontos; colunas `nome`, `latitude`, `longitude`)
+- **Origem:** mapa do uMap [instala-starlink-v1](https://umap.openstreetmap.fr/en/map/instala-starlink-v1_1479622) e planilha "antenas_starlink_psa-georef1-upload-umap"
+- **Página no site:** Territórios
+- **Balão:** só o nome do ponto
+- **Opções do widget:** cor única (`data-cor`), ícone de antena (`data-icone="antena"`),
+  pinos próximos agrupados (`data-agrupar="sim"`) e busca por nome na lista
+
+## Histórico
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| internet-v1.0 | (a publicar) | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap |
+
+## Pendências (dados)
+
+- [ ] 40 pontos sem nome de comunidade ("Ponto 35", "Ponto 64"…)
+- [ ] 5 pontos chamados apenas "Aldeia"
+- [ ] Nomes repetidos em lugares diferentes: "Ipaupixuna" (2), "Santa Cruz" (2), "Jacareacanga" (2, a ~500 m)
+- [ ] Pontos quase sobrepostos: "Novo Lugar" e "Maró" (21 m), "Pedreira" e "Telecentro" (104 m)
