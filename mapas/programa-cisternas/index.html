@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia · Mapa Programa Cisternas</title>
+<!-- Página de prévia (GitHub Pages). Usa os arquivos deste repositório, não o jsDelivr,
+     para mostrar sempre a versão mais recente em desenvolvimento. -->
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&family=Skranji:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="../../base/psa-mapa.css" rel="stylesheet">
+<style>
+  body{margin:0;padding:32px 16px;background:#FBF7ED;font-family:"Red Hat Text",sans-serif;color:#471F27}
+  .previa{max-width:1280px;margin:0 auto 16px;font-size:14px;opacity:.75}
+  .previa a{color:#0C5058;font-weight:700}
+</style>
+</head>
+<body>
+<p class="previa">Prévia de desenvolvimento · <a href="../../">todos os mapas</a></p>
+
+<div class="psa-mapa"
+     data-csv="dados.csv"
+     data-cores='{"Resex Tapajós-Arapiuns":"#0C5058","Óbidos":"#C8862A","Oriximiná":"#71323F"}'
+     data-valor="Famílias atendidas"
+     data-situacao="Situação"
+     data-rotulo-valor="famílias atendidas"
+     data-rotulo-pontos="comunidades">
+  <aside class="pm-side">
+    <div class="pm-head">
+      <h3>Mapa Interativo<br>Programa Cisternas</h3>
+      <p>Acesso à água para consumo humano e animal e para a produção de alimentos, com tecnologias sociais simples, de baixo custo e fácil apropriação, em parceria com o governo federal.</p>
+      <div class="pm-resumo" aria-live="polite">
+        <div class="pm-stats">
+          <div class="pm-stat"><b data-k="total">0</b><span>famílias atendidas</span></div>
+          <div class="pm-stat"><b data-k="pontos">0</b><span>comunidades</span></div>
+        </div>
+        <div class="pm-barra" aria-hidden="true"></div>
+        <div class="pm-barra-leg"></div>
+      </div>
+    </div>
+    <div class="pm-chips" role="group" aria-label="Filtrar por região"></div>
+    <div class="pm-situacoes" role="group" aria-label="Filtrar por situação"></div>
+    <div class="pm-ordem" role="group" aria-label="Ordenar lista">Ordenar:
+      <button type="button" data-ordem="valor" aria-pressed="true">mais famílias</button>
+      <button type="button" data-ordem="nome" aria-pressed="false">A–Z</button>
+    </div>
+    <ul class="pm-list"><li class="pm-msg">Carregando comunidades…</li></ul>
+  </aside>
+  <div class="pm-map">
+    <div class="pm-canvas" aria-label="Mapa das comunidades atendidas pelo Programa Cisternas"></div>
+    <div class="pm-btns">
+      <button class="pm-btn pm-todas" type="button">Ver todas</button>
+      <button class="pm-btn pm-sat" type="button" aria-pressed="false">Satélite</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="../../base/psa-mapa.js"></script>
+</body>
+</html>

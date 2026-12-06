@@ -71,6 +71,58 @@
 @keyframes pm-fall{from{opacity:0;transform:translateY(-40px) scale(.6)}}
 @keyframes pm-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(5);opacity:0}}
 
+/* ---------- círculos proporcionais (data-valor) ---------- */
+.psa-mapa .pm-bolha-m{cursor:pointer}
+.psa-mapa .pm-bolha-m:hover,.psa-mapa .pm-bolha-m.is-on,.psa-mapa .pm-bolha-m:focus-visible{z-index:300!important}
+.psa-mapa .pm-bolha{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;
+  background:color-mix(in srgb,var(--c) 82%,transparent);border:2px solid #FBF7ED;box-shadow:0 3px 10px rgba(0,0,0,.28);
+  color:#fff;font:700 11px/1 "Red Hat Text",sans-serif;transform-origin:50% 50%;
+  animation:pm-brota .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d);transition:transform .25s,box-shadow .25s}
+.psa-mapa .pm-bolha b{pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.psa-mapa .pm-bolha-m:hover .pm-bolha,.psa-mapa .pm-bolha-m.is-on .pm-bolha{transform:scale(1.18);box-shadow:0 0 0 4px rgba(251,247,237,.85),0 6px 16px rgba(0,0,0,.3)}
+.psa-mapa .pm-bolha.is-andamento{background:color-mix(in srgb,var(--c) 30%,rgba(251,247,237,.55));border:2.5px dashed var(--c);color:var(--c)}
+.psa-mapa .pm-bolha.is-andamento b{text-shadow:none}
+.psa-mapa .pm-bolha.is-andamento::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:pm-anel 2.4s ease-out infinite;animation-delay:calc(var(--d) + .8s)}
+@keyframes pm-brota{from{opacity:0;transform:scale(.2)}}
+@keyframes pm-anel{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+
+/* legenda dos círculos */
+.psa-mapa .pm-legenda{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(251,247,237,.94);border-radius:12px;padding:10px 12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);font:400 12px/1.3 "Red Hat Text",sans-serif;color:var(--marrom);max-width:calc(100% - 70px)}
+.psa-mapa .pm-leg-tit{font-weight:700;margin-bottom:6px}
+.psa-mapa .pm-leg-tams{display:flex;align-items:flex-end;gap:12px}
+.psa-mapa .pm-leg-tams span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.psa-mapa .pm-leg-tams i{display:block;border-radius:50%;background:rgba(71,31,39,.18);border:1.5px solid var(--marrom)}
+.psa-mapa .pm-leg-sits{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(71,31,39,.12)}
+.psa-mapa .pm-leg-sits span{display:flex;align-items:center;gap:6px}
+.psa-mapa .pm-leg-sits i{width:12px;height:12px;border-radius:50%;background:var(--marrom)}
+.psa-mapa .pm-leg-sits .is-andamento i{background:transparent;border:2px dashed var(--marrom)}
+
+/* painel de números */
+.psa-mapa .pm-resumo{margin-top:14px}
+.psa-mapa .pm-stats{display:flex;gap:18px;align-items:flex-end}
+.psa-mapa .pm-stat b{display:block;font-family:Skranji,cursive;font-weight:400;font-size:34px;line-height:1;color:var(--vinho)}
+.psa-mapa .pm-stat span{display:block;font-size:13px;opacity:.8;margin-top:2px}
+.psa-mapa .pm-barra{display:flex;height:8px;margin-top:12px;border-radius:99px;overflow:hidden;background:rgba(71,31,39,.1)}
+.psa-mapa .pm-seg{background:var(--marrom);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.psa-mapa .pm-seg.is-andamento{background:repeating-linear-gradient(135deg,var(--marrom) 0 4px,rgba(71,31,39,.3) 4px 8px)}
+.psa-mapa .pm-barra-leg{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font-size:12.5px}
+.psa-mapa .pm-barra-leg span{display:flex;align-items:center;gap:6px}
+.psa-mapa .pm-barra-leg i{width:10px;height:10px;border-radius:3px;background:var(--marrom)}
+.psa-mapa .pm-barra-leg .is-andamento i{background:repeating-linear-gradient(135deg,var(--marrom) 0 2px,rgba(71,31,39,.3) 2px 4px)}
+
+/* filtros de situação e ordem da lista */
+.psa-mapa .pm-situacoes{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 12px}
+.psa-mapa .pm-chip.is-andamento::before{background:transparent!important;border:2px dashed var(--c);width:7px;height:7px}
+.psa-mapa .pm-chip.is-andamento[aria-pressed=true]::before{border-color:#fff}
+.psa-mapa .pm-ordem{display:flex;align-items:center;gap:6px;padding:0 22px 8px;font-size:12.5px;opacity:.9}
+.psa-mapa .pm-ordem button{font:500 12.5px/1.2 "Red Hat Text",sans-serif!important;background:transparent!important;color:var(--marrom)!important;
+  border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:3px 2px!important;min-height:0;cursor:pointer;text-transform:none;letter-spacing:0}
+.psa-mapa .pm-ordem button[aria-pressed=true]{border-bottom-color:var(--teal)!important;color:var(--teal)!important;font-weight:700!important}
+.psa-mapa .pm-item.pm-item-val{grid-template-columns:12px 1fr auto}
+.psa-mapa .pm-val{align-self:center;font:700 15px/1 "Red Hat Text",sans-serif;color:var(--c);padding-left:8px}
+.psa-mapa .pm-dot.is-andamento{background:transparent;border:2px dashed var(--c);box-shadow:none}
+
 /* balão (popup) */
 .psa-mapa .maplibregl-popup-content{background:var(--creme);border-radius:14px;padding:16px 18px 14px;box-shadow:0 12px 30px -10px rgba(71,31,39,.5);font-family:"Red Hat Text",sans-serif}
 .psa-mapa .maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--creme)}
@@ -112,8 +164,12 @@
   .psa-mapa .pm-head{order:1;padding:20px 18px 10px}
   .psa-mapa .pm-chips{order:2;padding:0 18px 14px}
   .psa-mapa .pm-map{order:3;flex:none;height:min(440px,62vh)}
+  .psa-mapa .pm-situacoes{order:2;padding:0 18px 12px}
   .psa-mapa .pm-busca{order:4;width:calc(100% - 36px);margin:14px 18px 0}
-  .psa-mapa .pm-list{order:5;flex:none;max-height:300px;padding-top:12px}
+  .psa-mapa .pm-ordem{order:5;padding:12px 18px 0}
+  .psa-mapa .pm-list{order:6;flex:none;max-height:300px;padding-top:12px}
+  .psa-mapa .pm-legenda{padding:8px 10px;font-size:11px}
+  .psa-mapa .pm-leg-tams{gap:8px}
 }
 @media (max-width:480px){
   .psa-mapa{border-radius:14px}

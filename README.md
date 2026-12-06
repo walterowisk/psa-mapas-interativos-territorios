@@ -10,6 +10,7 @@ feitos com [MapLibre GL JS](https://maplibre.org) e mapa base do [OpenFreeMap](h
 |---|---|---|
 | UBS da Floresta | [`mapas/ubs-da-floresta`](mapas/ubs-da-floresta) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/ubs-da-floresta/) |
 | Internet via Satélite | [`mapas/internet-via-satelite`](mapas/internet-via-satelite) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/internet-via-satelite/) |
+| Programa Cisternas | [`mapas/programa-cisternas`](mapas/programa-cisternas) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/programa-cisternas/) |
 
 ## Estrutura
 
@@ -60,6 +61,7 @@ Mudanças no repositório só aparecem no site depois do passo 3: o que está pu
 - Painel lateral recolhível pela seta na borda do mapa (desktop e tablet na horizontal, inclusive em tela cheia)
 - Zoom (-) limitado à área definida em `data-limites`
 - Busca por nome na lista (quando o widget tem o campo `pm-busca`)
+- Círculos proporcionais a um valor, painel com totais que acompanham os filtros, filtro por situação e ordenação da lista (`pm-ordem`)
 - O mapa só é criado quando chega perto da tela
 
 ## Vários mapas na mesma página
@@ -81,6 +83,9 @@ Atributos do `<div class="psa-mapa">`:
 | `data-icone` | `cruz`, `ponto` ou `antena` | símbolo dentro do pino |
 | `data-cor` | `#0C5058` | cor única dos pinos quando o CSV não tem `regiao` |
 | `data-agrupar` | `sim` | agrupa pinos próximos em círculos com o número de pontos |
+| `data-valor` | `Famílias atendidas` | coluna numérica: círculos proporcionais, valor na lista e soma no painel `.pm-resumo` |
+| `data-situacao` | `Situação` | coluna de situação: filtros em `.pm-situacoes`; o que não é "Concluído" ganha contorno tracejado |
+| `data-rotulo-valor` / `data-rotulo-pontos` | `famílias atendidas` / `comunidades` | textos da legenda e do leitor de tela |
 | `data-limites` | `[[-88,-38],[-28,12]]` | área máxima do zoom (-); padrão: Brasil e parte da América do Sul |
 
 ## Versões
