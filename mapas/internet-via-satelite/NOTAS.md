@@ -14,7 +14,7 @@ extrativistas e ribeirinhas da Amazônia.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| internet-v1.0 | (a publicar) | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap. Removidos os 5 pontos chamados só "Aldeia" e o ponto "Novo Lugar" (duplicado de "Maró") |
+| internet-v1.0 | 2026-12-06 | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap. Removidos os 5 pontos chamados só "Aldeia" e o ponto "Novo Lugar" (duplicado de "Maró"). Busca "Buscar localidade…". Motor 1.2.0 (convive com outros mapas na mesma página) |
 
 ## Pendências (dados)
 
