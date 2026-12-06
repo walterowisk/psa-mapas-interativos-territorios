@@ -144,8 +144,19 @@
       }
     });
     /* Acompanha o tamanho da caixa (CSS que carrega depois, abas e sanfonas do Elementor, giro do celular) */
+    var enquadrando = false, ultimoTam = '';
+    var enquadrar = function (dur) {
+      if (!P.length) return;
+      map.fitBounds(limites(P), { padding: pad(), duration: dur, essential: true });
+    };
     if ('ResizeObserver' in window) {
-      var roMapa = new ResizeObserver(function () { map.resize(); });
+      var roMapa = new ResizeObserver(function (en) {
+        var r = en[0].contentRect, tam = Math.round(r.width) + 'x' + Math.round(r.height);
+        if (tam === ultimoTam) return;
+        ultimoTam = tam;
+        map.resize(); /* resize() interrompe animações da câmera */
+        if (enquadrando) enquadrar(1200);
+      });
       roMapa.observe(root.querySelector('.pm-map'));
     }
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
@@ -280,7 +291,10 @@
         /* depois da primeira leva, pinos que voltam ao mapa não repetem a queda */
         setTimeout(function () { root.classList.add('pm-sem-queda'); }, 2500);
       }
-      map.fitBounds(limites(P), { padding: pad(), duration: 2600, essential: true });
+      /* enquadramento inicial; se a caixa mudar de tamanho no meio, ele recomeça */
+      enquadrando = true;
+      enquadrar(2600);
+      setTimeout(function () { enquadrando = false; }, 3000);
     };
 
     chipsEl.addEventListener('click', function (e) { var c = e.target.closest('.pm-chip'); if (c) filtrar(c.dataset.r); });
