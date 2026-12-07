@@ -181,7 +181,18 @@
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     /* Tela cheia amplia o conjunto (painel + mapa); no celular o CSS mostra só o mapa */
-    map.addControl(new maplibregl.FullscreenControl({ container: root }), 'top-right');
+    var telaCheia = new maplibregl.FullscreenControl({ container: root });
+    map.addControl(telaCheia, 'top-right');
+    /* Sites com rolagem suave (Lenis, ex.: plugin MouseWheel Smooth Scroll) capturam a rodinha do mouse
+       e, em tela cheia, a lateral não rolava. Só durante a tela cheia, a lateral pede rolagem nativa. */
+    var rolagemNativa = function (ligar) {
+      [root.querySelector('.pm-side'), listEl].forEach(function (el) {
+        if (!el) return;
+        if (ligar) el.setAttribute('data-lenis-prevent', ''); else el.removeAttribute('data-lenis-prevent');
+      });
+    };
+    telaCheia.on('fullscreenstart', function () { rolagemNativa(true); });
+    telaCheia.on('fullscreenend', function () { rolagemNativa(false); });
 
     var pad = function () { return window.innerWidth < 860 ? 40 : 70; };
     var limites = function (itens) { var b = new maplibregl.LngLatBounds(); itens.forEach(function (p) { b.extend([p.lng, p.lat]); }); return b; };
@@ -489,7 +500,7 @@
     });
   }
 
-  var VERSAO = '1.3.0';
+  var VERSAO = '1.3.1';
   window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: VERSAO };
 
   /* Cada cópia deste arquivo assume só o mapa do próprio widget (o elemento onde o <script> está),
