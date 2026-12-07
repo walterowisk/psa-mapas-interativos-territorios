@@ -185,4 +185,9 @@
   .psa-mapa .pm-chip{font-size:12px;padding:5px 9px}
   .psa-mapa .pm-btn{font-size:12px;padding:8px 12px}
 }
+/* legenda dos círculos: só em telas grandes e tablets
+   (some no celular em retrato — até 600px de largura — e em paisagem — até 500px de altura) */
+@media (max-width:600px),(orientation:landscape) and (max-height:500px){
+  .psa-mapa .pm-legenda{display:none}
+}
 @media (prefers-reduced-motion:reduce){.psa-mapa *,.psa-mapa *::before,.psa-mapa *::after{animation:none!important;transition:none!important}}

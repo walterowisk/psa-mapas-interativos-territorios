@@ -26,6 +26,7 @@ Atuação do PSA em parceria com o governo federal.
 - Círculo cheio = concluído; contorno tracejado com pulso = em andamento (`data-situacao`)
 - Filtros por região e por situação, combináveis; o painel soma famílias e comunidades visíveis
 - Lista ordenável por número de famílias ou A–Z
+- Legenda de tamanhos só em telas grandes e tablets (no celular ela cobria o mapa)
 
 ## Histórico
 
