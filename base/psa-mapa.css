@@ -128,6 +128,8 @@
 .psa-mapa .pm-dot.is-andamento{background:transparent;border:2px dashed var(--c);box-shadow:none}
 
 /* balão (popup) */
+/* balão sempre acima de pinos e círculos (eles usam z-index até 300) */
+.psa-mapa .maplibregl-popup{z-index:1000}
 .psa-mapa .maplibregl-popup-content{background:var(--creme);border-radius:14px;padding:16px 18px 14px;box-shadow:0 12px 30px -10px rgba(71,31,39,.5);font-family:"Red Hat Text",sans-serif}
 .psa-mapa .maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:var(--creme)}
 .psa-mapa .maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:var(--creme)}
