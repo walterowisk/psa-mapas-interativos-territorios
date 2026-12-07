@@ -35,4 +35,4 @@ Atuação do PSA em parceria com o governo federal.
 
 ## Pendências
 
-- [ ] Data de atualização dos dados para a nota do painel (ex.: "Dados atualizados até …")
+- [x] Nota: "Dados atualizados até novembro de 2026."
