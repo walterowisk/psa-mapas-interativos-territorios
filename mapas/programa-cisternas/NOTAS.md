@@ -32,7 +32,7 @@ Atuação do PSA em parceria com o governo federal.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| cisternas-v1.0 | (a publicar) | Primeira versão |
+| cisternas-v1.0 | 2026-12-07 | Primeira versão: círculos proporcionais às famílias, filtros por região e situação, painel com totais, lista ordenável, legenda só em telas grandes e tablets. Motor 1.3.0 |
 
 ## Pendências
 
