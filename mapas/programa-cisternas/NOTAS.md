@@ -33,7 +33,7 @@ Atuação do PSA em parceria com o governo federal.
 | Versão | Data | O que mudou |
 |---|---|---|
 | cisternas-v1.0 | 2026-12-07 | Primeira versão: círculos proporcionais às famílias, filtros por região e situação, painel com totais, lista ordenável, legenda só em telas grandes e tablets. Motor 1.3.0 |
-| cisternas-v1.1 | 2026-12-07 | Atualização do motor (1.3.0 → 1.3.1), sem mudança nos dados nem no visual: em tela cheia, a lateral rola com a rodinha do mouse em sites com rolagem suave (Lenis / plugin MouseWheel Smooth Scroll). Fora da tela cheia nada muda |
+| cisternas-v1.1 | 2026-12-07 | Atualização do motor (1.3.0 → 1.3.1), sem mudança nos dados nem no visual: em tela cheia, a lateral rola com a rodinha do mouse em sites com rolagem suave (Lenis / plugin MouseWheel Smooth Scroll). Fora da tela cheia nada muda. Barra de rolagem da lateral na cor #0C5058 (Rio Tapajós) |
 
 ## Pendências
 

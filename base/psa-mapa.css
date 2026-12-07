@@ -42,6 +42,11 @@
   color:var(--marrom)!important;background:#fff!important;border:1.5px solid rgba(71,31,39,.18)!important;border-radius:99px!important;box-shadow:none!important;min-height:0;outline:none}
 .psa-mapa .pm-busca:focus{border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(12,80,88,.15)!important}
 .psa-mapa .pm-list{list-style:none;margin:0;padding:0 12px 16px;overflow-y:auto;flex:1;scrollbar-width:thin}
+/* barra de rolagem da lateral na cor Rio Tapajós (#0C5058) */
+.psa-mapa .pm-list,.psa-mapa .pm-side{scrollbar-color:var(--teal) transparent}
+.psa-mapa .pm-list::-webkit-scrollbar,.psa-mapa .pm-side::-webkit-scrollbar{width:8px}
+.psa-mapa .pm-list::-webkit-scrollbar-track,.psa-mapa .pm-side::-webkit-scrollbar-track{background:transparent}
+.psa-mapa .pm-list::-webkit-scrollbar-thumb,.psa-mapa .pm-side::-webkit-scrollbar-thumb{background:var(--teal);border-radius:99px}
 .psa-mapa .pm-item{display:grid;grid-template-columns:12px 1fr;gap:4px 12px;align-items:start;width:100%;text-align:left;
   background:none!important;border:0!important;color:var(--marrom)!important;border-radius:12px;padding:10px;cursor:pointer;color:inherit;font:inherit;
   transition:background .2s,transform .2s;animation:pm-in .5s both;animation-delay:calc(var(--i)*40ms)}
