@@ -2,7 +2,7 @@
 
 Mapa das Unidades Básicas de Saúde (UBS) entregues pelo programa Saúde na Floresta.
 
-- **Dados:** `dados.csv` (15 unidades)
+- **Dados:** `dados.csv` (16 unidades)
 - **Origem:** mapa do uMap [UBS-da-Floresta](https://umap.openstreetmap.fr/en/map/ubs-da-floresta_1489993) e planilha "Lista de UBS entregues com latitude/longitude"
 - **Página no site:** Territórios
 - **Atualização:** pontos editados só neste repositório; o site lê o `dados.csv` pela versão fixada no widget
@@ -19,6 +19,7 @@ basta criar uma coluna nova no CSV: o cabeçalho vira o rótulo.
 | ubs-v1.0 | 2026-12-05 | Primeira versão em MapLibre + OpenFreeMap, migrada do uMap. Nome corrigido para "UBS Barro Alto". Total fixo (15*, até agosto de 2026). Botões no topo, mapa padrão sem satélite. Zoom (-) limitado ao Brasil e parte da América do Sul. Ajustes de layout no celular. Balão: título em Red Hat Text 600 (18px; 16px no celular), região logo abaixo do título (peso 400). Título do painel: "Mapa Interativo UBS da Floresta" (Skranji 400). Altura do mapa 680px. Painel lateral recolhível (desktop e tablet na horizontal), também em tela cheia |
 | ubs-v1.1 | 2026-12-07 | Atualização do motor (1.0 → 1.3.0), sem mudança nos dados nem no visual: balão sempre acima dos pinos, cada motor assume só o mapa do próprio widget, enquadramento inicial mais robusto |
 | ubs-v1.2 | 2026-12-07 | Atualização do motor (1.3.0 → 1.3.1), sem mudança nos dados nem no visual: em tela cheia, a lateral rola com a rodinha do mouse em sites com rolagem suave (Lenis / plugin MouseWheel Smooth Scroll). Fora da tela cheia nada muda. Barra de rolagem da lateral na cor #0C5058 (Rio Tapajós) |
+| ubs-v1.3 | 2026-12-11 | Nova UBS Parauá (Santarém, inaugurada em outubro de 2026), primeira da região Baixo Tapajós (cor #2F7F86). Total 16* e nota "* até outubro de 2026." |
 
 ## Pendências
 
