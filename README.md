@@ -11,6 +11,7 @@ feitos com [MapLibre GL JS](https://maplibre.org) e mapa base do [OpenFreeMap](h
 | UBS da Floresta | [`mapas/ubs-da-floresta`](mapas/ubs-da-floresta) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/ubs-da-floresta/) |
 | Internet via Satélite | [`mapas/internet-via-satelite`](mapas/internet-via-satelite) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/internet-via-satelite/) |
 | Programa Cisternas | [`mapas/programa-cisternas`](mapas/programa-cisternas) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/programa-cisternas/) |
+| Meliponicultura | [`mapas/meliponicultura`](mapas/meliponicultura) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/meliponicultura/) |
 
 ## Estrutura
 
@@ -71,6 +72,12 @@ assume só o mapa do widget em que está (a partir do motor 1.2.0), então vers�
 na mesma página. Não junte dois mapas no mesmo widget, e não deixe plugins de otimização
 (WP Rocket: *Combinar JavaScript* / *Atrasar JavaScript*) moverem esses scripts de lugar.
 
+## Painel de números
+
+Dentro de `.pm-resumo`, cada `<b data-k="…">` é atualizado com os filtros: `total` (soma de `data-valor`,
+ou contagem de pontos), `pontos`, `regioes` e `sit:<situação>` (ex.: `sit:Novo beneficiário`).
+Blocos `.pm-fatos` são texto fixo, para números que não vêm do mapa.
+
 ## Opções do widget
 
 Atributos do `<div class="psa-mapa">`:
@@ -86,6 +93,10 @@ Atributos do `<div class="psa-mapa">`:
 | `data-valor` | `Famílias atendidas` | coluna numérica: círculos proporcionais, valor na lista e soma no painel `.pm-resumo` |
 | `data-situacao` | `Situação` | coluna de situação: filtros em `.pm-situacoes`; o que não é "Concluído" ganha contorno tracejado |
 | `data-rotulo-valor` / `data-rotulo-pontos` | `famílias atendidas` / `comunidades` | textos da legenda e do leitor de tela |
+| `data-situacao-destaque` | `Novo beneficiário` | situação que recebe destaque (selo nos pinos, filtro, barra do painel) |
+| `data-rotulo-destaque` | `novos beneficiários` | texto da contagem em destaque na lista de regiões |
+| `data-areas` | endereço de um `areas.geojson` | áreas desenhadas sob os pinos (propriedade `nome` = região); clicar filtra |
+| `data-lista` | `regioes` | a lista lateral mostra as regiões com contagens, em vez dos pontos |
 | `data-limites` | `[[-88,-38],[-28,12]]` | área máxima do zoom (-); padrão: Brasil e parte da América do Sul |
 
 ## Versões
