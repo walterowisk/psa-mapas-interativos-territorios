@@ -24,13 +24,15 @@
 .psa-mapa .pm-recolher:hover{width:32px}
 .psa-mapa .pm-recolher svg{transition:transform .45s}
 .psa-mapa.is-recolhido .pm-recolher svg{transform:rotate(180deg)}
-.psa-mapa .pm-head{padding:22px 22px 14px}
+/* espaçamento interno da lateral (desktop e tablet na horizontal): esquerda, topo, direita */
+.psa-mapa{--pl:24px;--pt:20px;--pr:20px}
+.psa-mapa .pm-head{padding:var(--pt) var(--pr) 14px var(--pl)}
 .psa-mapa .pm-head h3{font-family:Skranji,cursive;font-size:28px;font-weight:400!important;line-height:1.3;margin:0 0 8px;color:var(--teal)}
 .psa-mapa .pm-head p{margin:0;font-size:15px;line-height:1.45;opacity:.9}
 .psa-mapa .pm-total{font-family:Skranji,cursive;font-size:40px;color:var(--vinho);line-height:1;margin-right:6px;display:inline-block}
 .psa-mapa .pm-ast{display:inline-block;font-size:.55em;line-height:1;vertical-align:top;position:static;margin-left:2px}
 .psa-mapa .pm-nota{display:block;margin-top:6px;font-size:13px;line-height:1.4;opacity:.75}
-.psa-mapa .pm-chips{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;padding:0 22px 14px}
+.psa-mapa .pm-chips{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;padding:0 var(--pr) 14px var(--pl)}
 .psa-mapa .pm-chip{font:500 13px/1.3 "Red Hat Text",sans-serif;border:1.5px solid var(--c)!important;color:var(--marrom)!important;background:transparent!important;flex:0 0 auto;align-self:flex-start;
   border-radius:99px;padding:6px 11px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s,transform .2s}
 .psa-mapa .pm-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);transition:background .25s}
@@ -38,10 +40,10 @@
 .psa-mapa .pm-chip[aria-pressed=true]{background:var(--c)!important;color:#fff!important}
 .psa-mapa .pm-chip[aria-pressed=true]::before{background:#fff}
 .psa-mapa button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.psa-mapa .pm-busca{display:block;width:calc(100% - 44px);margin:0 22px 12px;padding:10px 14px!important;font:400 15px "Red Hat Text",sans-serif!important;
+.psa-mapa .pm-busca{display:block;width:calc(100% - var(--pl) - var(--pr));margin:0 var(--pr) 12px var(--pl);padding:10px 14px!important;font:400 15px "Red Hat Text",sans-serif!important;
   color:var(--marrom)!important;background:#fff!important;border:1.5px solid rgba(71,31,39,.18)!important;border-radius:99px!important;box-shadow:none!important;min-height:0;outline:none}
 .psa-mapa .pm-busca:focus{border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(12,80,88,.15)!important}
-.psa-mapa .pm-list{list-style:none;margin:0;padding:0 12px 16px;overflow-y:auto;flex:1;scrollbar-width:thin}
+.psa-mapa .pm-list{list-style:none;margin:0;padding:0 calc(var(--pr) - 10px) 16px calc(var(--pl) - 10px);overflow-y:auto;flex:1;scrollbar-width:thin}
 /* barra de rolagem da lateral na cor Rio Tapajós (#0C5058) */
 .psa-mapa .pm-list,.psa-mapa .pm-side{scrollbar-color:var(--teal) transparent}
 .psa-mapa .pm-list::-webkit-scrollbar,.psa-mapa .pm-side::-webkit-scrollbar{width:8px}
@@ -121,10 +123,10 @@
 .psa-mapa.pm-rolar-tudo .pm-list{flex:none;overflow:visible}
 
 /* filtros de situação e ordem da lista */
-.psa-mapa .pm-situacoes{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 12px}
+.psa-mapa .pm-situacoes{display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--pr) 12px var(--pl)}
 .psa-mapa .pm-chip.is-andamento::before{background:transparent!important;border:2px dashed var(--c);width:7px;height:7px}
 .psa-mapa .pm-chip.is-andamento[aria-pressed=true]::before{border-color:#fff}
-.psa-mapa .pm-ordem{display:flex;align-items:center;gap:6px;padding:0 22px 8px;font-size:12.5px;opacity:.9}
+.psa-mapa .pm-ordem{display:flex;align-items:center;gap:6px;padding:0 var(--pr) 8px var(--pl);font-size:12.5px;opacity:.9}
 .psa-mapa .pm-ordem button{font:500 12.5px/1.2 "Red Hat Text",sans-serif!important;background:transparent!important;color:var(--marrom)!important;
   border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:3px 2px!important;min-height:0;cursor:pointer;text-transform:none;letter-spacing:0}
 .psa-mapa .pm-ordem button[aria-pressed=true]{border-bottom-color:var(--teal)!important;color:var(--teal)!important;font-weight:700!important}
@@ -178,7 +180,7 @@
   .psa-mapa .pm-situacoes{order:2;padding:0 18px 12px}
   .psa-mapa .pm-busca{order:4;width:calc(100% - 36px);margin:14px 18px 0}
   .psa-mapa .pm-ordem{order:5;padding:12px 18px 0}
-  .psa-mapa .pm-list{order:6;flex:none;max-height:300px;padding-top:12px}
+  .psa-mapa .pm-list{order:6;flex:none;max-height:300px;padding:12px 12px 16px}
   .psa-mapa .pm-legenda{padding:8px 10px;font-size:11px}
   .psa-mapa .pm-leg-tams{gap:8px}
 }
