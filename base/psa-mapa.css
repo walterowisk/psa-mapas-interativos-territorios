@@ -61,7 +61,9 @@
 
 /* ---------- mapa ---------- */
 .psa-mapa .pm-map{position:relative;min-height:0;background:#E9E4D6}
-.psa-mapa .pm-canvas{position:absolute;inset:0}
+/* o mapa é uma camada isolada: o empilhamento dos pinos e círculos (z-index até 300) vale só
+   dentro dele, e os botões, a seta e a legenda ficam sempre por cima */
+.psa-mapa .pm-canvas{position:absolute;inset:0;z-index:0;isolation:isolate}
 .psa-mapa .pm-btns{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
 .psa-mapa .pm-btn{font:700 13px/1.2 "Red Hat Text",sans-serif;background:var(--creme)!important;color:var(--teal)!important;border:0!important;border-radius:99px;
   padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,background .2s,color .2s}
