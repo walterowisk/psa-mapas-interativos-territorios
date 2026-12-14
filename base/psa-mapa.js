@@ -7,7 +7,7 @@
  *   data-csv           endereço do CSV principal (ex.: Biblioteca de Mídia do WordPress)
  *   data-csv-reserva   endereço usado se o principal falhar (ex.: cópia no GitHub via jsDelivr)
  *   data-cores         JSON { "Região": "#cor" } — regiões sem cor usam a paleta PSA
- *   data-icone         "cruz" (padrão), "ponto" ou "antena"
+ *   data-icone         "cruz" (padrão), "ponto", "antena", "abelha" ou "muda"
  *   data-cor           cor única dos pinos quando o CSV não tem coluna de região
  *   data-agrupar       "sim" agrupa pinos próximos em círculos com o número de pontos
  *   data-valor         nome de uma coluna numérica: cada ponto vira um círculo proporcional a ela,
@@ -39,6 +39,7 @@
   var ICONES = {
     cruz: '<path d="M14.5 10h5v4.5H24v5h-4.5V24h-5v-4.5H10v-5h4.5z" fill="#FBF7ED"/>',
     ponto: '<circle cx="17" cy="17" r="5.5" fill="#FBF7ED"/>',
+    muda: '<path d="M17 25v-9" stroke="#FBF7ED" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M17 16.5c0-4 2.6-6.8 7-6.8 0 4.3-2.7 6.8-7 6.8z" fill="#FBF7ED"/><path d="M17 19c0-3.3-2.3-5.6-6-5.6 0 3.6 2.3 5.6 6 5.6z" fill="#FBF7ED"/>',
     abelha: '<path d="M17 9.3l6.3 3.65v7.3L17 23.9l-6.3-3.65v-7.3z" fill="none" stroke="#FBF7ED" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="16.6" r="2.3" fill="#FBF7ED"/>',
     antena: '<g fill="none" stroke="#FBF7ED" stroke-width="2.2" stroke-linecap="round"><path d="M10.6 14.6a9 9 0 0 1 12.8 0"/><path d="M13.3 17.6a5.2 5.2 0 0 1 7.4 0"/></g><circle cx="17" cy="21" r="2.2" fill="#FBF7ED"/>'
   };
@@ -580,7 +581,7 @@
     });
   }
 
-  var VERSAO = '1.4.0';
+  var VERSAO = '1.5.0';
   window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: VERSAO };
 
   /* Cada cópia deste arquivo assume só o mapa do próprio widget (o elemento onde o <script> está),

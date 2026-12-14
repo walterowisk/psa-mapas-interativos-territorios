@@ -12,6 +12,7 @@ feitos com [MapLibre GL JS](https://maplibre.org) e mapa base do [OpenFreeMap](h
 | Internet via Satélite | [`mapas/internet-via-satelite`](mapas/internet-via-satelite) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/internet-via-satelite/) |
 | Programa Cisternas | [`mapas/programa-cisternas`](mapas/programa-cisternas) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/programa-cisternas/) |
 | Meliponicultura | [`mapas/meliponicultura`](mapas/meliponicultura) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/meliponicultura/) |
+| Viveiros | [`mapas/viveiros`](mapas/viveiros) | [abrir](https://walterowisk.github.io/psa-mapas-interativos-territorios/mapas/viveiros/) |
 
 ## Estrutura
 
