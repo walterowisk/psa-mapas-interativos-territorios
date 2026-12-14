@@ -16,10 +16,10 @@ No My Maps, cada ponto é identificado pelo **nome do produtor**, com a localiza
 público e o mapa vai para um site público, então:
 
 - **nenhum nome de pessoa** foi copiado — cada ponto aparece como "Meliponário";
-- as coordenadas foram **arredondadas para 3 casas decimais (cerca de 100 m)**;
+- as coordenadas são as **exatas** do My Maps (decisão do PSA, 14/12/2026 — antes estavam arredondadas a ~100 m);
 - só foram mantidos nomes de **comunidade** quando a planilha os trazia (Bom Futuro, São Francisco, Surucuá).
 
-Ao atualizar os dados, manter essas regras.
+Ao atualizar os dados, continuar sem nomes de pessoas.
 
 ## Tratamento dos dados
 
