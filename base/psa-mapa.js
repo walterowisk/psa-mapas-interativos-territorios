@@ -21,6 +21,7 @@
  *   data-rotulo-destaque    texto curto para a situação em destaque na lista (ex.: "novos")
  *   data-areas         endereço de um GeoJSON com as áreas (propriedade "nome" = região):
  *                      desenhadas sob os pinos, destacadas pelo filtro e clicáveis
+ *   data-enquadrar     "pontos": enquadra só os pontos (ignora o tamanho das áreas)
  *   data-lista         "regioes": a lista lateral mostra as regiões com contagens, em vez dos pontos
  *   data-limites       JSON [[oeste,sul],[leste,norte]] — área máxima de navegação (padrão: Brasil)
  * Colunas reconhecidas no CSV: nome, latitude, longitude, regiao, texto, foto, link.
@@ -162,6 +163,7 @@
     var marcado = function (st) { return !!st && (destaque ? norm(st) === norm(destaque) : norm(st).indexOf('conclu') !== 0); };
     var concluido = function (p) { return !marcado(p.sit); };
     var urlAreas = root.getAttribute('data-areas'), areas = null, areaBounds = {};
+    var soPontos = root.getAttribute('data-enquadrar') === 'pontos';
     var listaRegioes = root.getAttribute('data-lista') === 'regioes', regsOrdem = [];
     var visivel = function (p) { return (!ativo || p.reg === ativo) && (!sitAtiva || p.sit === sitAtiva); };
 
@@ -209,7 +211,7 @@
 
     var pad = function () { return window.innerWidth < 860 ? 40 : 70; };
     var limites = function (itens) { var b = new maplibregl.LngLatBounds(); itens.forEach(function (p) { b.extend([p.lng, p.lat]); }); return b; };
-    var limitesTudo = function () { var b = limites(P); Object.keys(areaBounds).forEach(function (k) { b.extend(areaBounds[k]); }); return b; };
+    var limitesTudo = function () { var b = limites(P); if (soPontos) return b; Object.keys(areaBounds).forEach(function (k) { b.extend(areaBounds[k]); }); return b; };
     var marcar = function (i) {
       listEl.querySelectorAll('.pm-item').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.i === i); });
       marc.forEach(function (m, j) { m.getElement().classList.toggle('is-on', j === i); });
@@ -330,7 +332,7 @@
       destacarAreas();
       if (vis.length && !semCamera) {
         var b = (!ativo && !sitAtiva) ? limitesTudo() : limites(vis);
-        if (ativo && areaBounds[ativo]) b.extend(areaBounds[ativo]);
+        if (ativo && areaBounds[ativo] && !soPontos) b.extend(areaBounds[ativo]);
         map.fitBounds(b, { padding: pad(), maxZoom: 10, duration: 1600 });
       }
     };

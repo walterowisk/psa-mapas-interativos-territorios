@@ -97,6 +97,7 @@ Atributos do `<div class="psa-mapa">`:
 | `data-situacao-destaque` | `Novo beneficiário` | situação que recebe destaque (selo nos pinos, filtro, barra do painel) |
 | `data-rotulo-destaque` | `novos beneficiários` | texto da contagem em destaque na lista de regiões |
 | `data-areas` | endereço de um `areas.geojson` | áreas desenhadas sob os pinos (propriedade `nome` = região); clicar filtra |
+| `data-enquadrar` | `pontos` | abre e filtra enquadrando só os pontos, sem considerar o tamanho das áreas |
 | `data-lista` | `regioes` | a lista lateral mostra as regiões com contagens, em vez dos pontos |
 | `data-limites` | `[[-88,-38],[-28,12]]` | área máxima do zoom (-); padrão: Brasil e parte da América do Sul |
 
