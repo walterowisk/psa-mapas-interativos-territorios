@@ -31,7 +31,7 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 - **Áreas:** contornos simplificados (precisão de ~150–300 m) para o mapa carregar rápido; ilhotas mínimas da
   Resex descartadas.
 
-## Pendências (dados)
+## Pendências (dados) — validar com o coordenador da área
 
 - [ ] **"Outras comunidades" (13 novos beneficiários):** 12 ficam juntos a ~15 km a leste do Quilombo Maria
       Valentina (região de Ipaupixuna / Ituqui?) e 1 perto de Prainha (Flona Tapajós?). Confirmar os nomes
@@ -47,4 +47,4 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| meliponicultura-v1.0 | (a publicar) | Primeira versão: áreas dos territórios, pinos agrupados com ícone de favo, selo de novo beneficiário, lista por território, painel com totais e resultados de 2025. Motor 1.4.0 |
+| meliponicultura-v1.0 | 14/12/2026 | Primeira versão, com localização exata e pendências de dados a validar com o coordenador da área: áreas dos territórios, pinos agrupados com ícone de favo, selo de novo beneficiário, lista por território, painel com totais e resultados de 2025. Motor 1.4.0 |
