@@ -25,4 +25,4 @@ Viveiros comunitários ativos apoiados pelo PSA.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| viveiros-v1.0 | (a publicar) | Primeira versão, simples: 6 viveiros com nome da comunidade, áreas dos territórios, filtro por território, ícone de muda, enquadramento nos pontos. Motor 1.5.0 |
+| viveiros-v1.0 | 14/12/2026 | Primeira versão, simples: 6 viveiros com nome da comunidade, áreas dos territórios, filtro por território, ícone de muda, enquadramento nos pontos. Motor 1.5.0 |
