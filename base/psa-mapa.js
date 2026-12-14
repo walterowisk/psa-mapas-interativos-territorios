@@ -181,7 +181,7 @@
     var enquadrando = false, ultimoTam = '';
     var enquadrar = function (dur) {
       if (!P.length) return;
-      map.fitBounds(limitesTudo(), { padding: pad(), duration: dur, essential: true });
+      map.fitBounds(limitesTudo(), { padding: pad(), duration: dur, essential: true, maxZoom: soPontos ? 9.6 : 16 });
     };
     if ('ResizeObserver' in window) {
       var roMapa = new ResizeObserver(function (en) {
@@ -333,7 +333,7 @@
       if (vis.length && !semCamera) {
         var b = (!ativo && !sitAtiva) ? limitesTudo() : limites(vis);
         if (ativo && areaBounds[ativo] && !soPontos) b.extend(areaBounds[ativo]);
-        map.fitBounds(b, { padding: pad(), maxZoom: 10, duration: 1600 });
+        map.fitBounds(b, { padding: pad(), maxZoom: soPontos ? 9.6 : 10, duration: 1600 });
       }
     };
     /* Áreas: a do filtro ativo ganha destaque; as outras esmaecem */
