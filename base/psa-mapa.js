@@ -291,7 +291,7 @@
       var rotSoma = (colSomaLista || '').toLowerCase();
       listEl.innerHTML = nomes.length ? nomes.map(function (nm, k) {
         var x = L[nm], on = local === nm;
-        var sub = [x.reg, colSomaLista ? (x.soma ? fmt(x.soma) + ' ' + rotSoma : 'sem ' + rotSoma) : ''].filter(Boolean).join(' · ');
+        var sub = [colSomaLista ? (x.soma ? fmt(x.soma) + ' ' + rotSoma : 'sem ' + rotSoma) : '', x.reg].filter(Boolean).join(' · ');
         return '<li><button type="button" class="pm-item pm-item-val pm-item-local' + (on ? ' is-on' : '') + '" data-l="' + esc(nm) + '" aria-pressed="' + on + '" style="--c:' + cor[x.reg] + ';--i:' + Math.min(k, 20) + '">' +
           '<span class="pm-dot"></span><span><b>' + esc(nm) + '</b><small>' + esc(sub) + '</small></span>' +
           '<span class="pm-val" title="' + esc(rotPontos) + '">' + fmt(x.n) + '</span></button></li>';
