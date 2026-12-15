@@ -116,6 +116,10 @@
 .psa-mapa .pm-stats{display:flex;gap:18px;align-items:flex-end}
 .psa-mapa .pm-stat b{display:block;font-family:Skranji,cursive;font-weight:400;font-size:34px;line-height:1;color:var(--vinho)}
 .psa-mapa .pm-stat span{display:block;font-size:13px;opacity:.8;margin-top:2px}
+/* três números: dividem a largura e o tamanho se adapta à lateral */
+.psa-mapa .pm-stats:has(.pm-stat:nth-child(3)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.psa-mapa .pm-stats:has(.pm-stat:nth-child(3)) .pm-stat b{font-size:clamp(22px,2.3vw,30px)}
+.psa-mapa .pm-stats:has(.pm-stat:nth-child(3)) .pm-stat span{font-size:12px}
 .psa-mapa .pm-barra{display:flex;height:8px;margin-top:12px;border-radius:99px;overflow:hidden;background:rgba(71,31,39,.1)}
 .psa-mapa .pm-seg{background:var(--marrom);transition:width .6s cubic-bezier(.4,0,.2,1)}
 .psa-mapa .pm-seg.is-andamento{background:repeating-linear-gradient(135deg,var(--marrom) 0 4px,rgba(71,31,39,.3) 4px 8px)}
