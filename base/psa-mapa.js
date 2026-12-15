@@ -23,6 +23,8 @@
  *                      desenhadas sob os pinos, destacadas pelo filtro e clicáveis
  *   data-situacao-separador  ex.: ";" — a coluna de situação pode ter vários valores por ponto (filtro por qualquer um)
  *   colunas cujo nome começa com "_" servem a filtros e somas, mas não aparecem no balão
+ *   data-lista="locais"      lista os nomes (pontos de mesmo nome viram um item com contagem); clicar filtra o local
+ *     data-lista-soma        coluna somada em cada item (ex.: "Colmeias");  data-local-ignorar  nome genérico fora da lista
  *   data-enquadrar     "pontos": enquadra só os pontos (ignora o tamanho das áreas)
  *   data-lista         "regioes": a lista lateral mostra as regiões com contagens, em vez dos pontos
  *   data-limites       JSON [[oeste,sul],[leste,norte]] — área máxima de navegação (padrão: Brasil)
@@ -170,7 +172,10 @@
     var urlAreas = root.getAttribute('data-areas'), areas = null, areaBounds = {};
     var soPontos = root.getAttribute('data-enquadrar') === 'pontos';
     var listaRegioes = root.getAttribute('data-lista') === 'regioes', regsOrdem = [];
-    var visivel = function (p) { return (!ativo || p.reg === ativo) && (!sitAtiva || temSit(p, sitAtiva)); };
+    var listaLocais = root.getAttribute('data-lista') === 'locais', local = null;
+    var localIgnorar = norm(root.getAttribute('data-local-ignorar') || '');
+    var colSomaLista = root.getAttribute('data-lista-soma');
+    var visivel = function (p) { return (!ativo || p.reg === ativo) && (!sitAtiva || temSit(p, sitAtiva)) && (!local || p.nome === local); };
 
     var map = new maplibregl.Map({
       container: root.querySelector('.pm-canvas'), style: ESTILO,
@@ -237,7 +242,7 @@
 
     var abrir = function (i) {
       var p = P[i];
-      if (!visivel(p)) { ativo = null; sitAtiva = null; aplicar(true); }
+      if (!visivel(p)) { ativo = null; sitAtiva = null; local = null; aplicar(true); }
       if (popup) popup.remove();
       popup = new maplibregl.Popup({ offset: bolhas ? Math.round(p.tam / 2) + 4 : [0, -42], maxWidth: '290px', focusAfterOpen: false })
         .setLngLat([p.lng, p.lat]).setHTML(balao(p)).addTo(map);
@@ -273,7 +278,27 @@
           '<span class="pm-val">' + fmt(n) + '</span></button></li>';
       }).join('');
     };
+    /* Lista de locais: pontos com o mesmo nome viram um item (contagem e soma); clicar filtra o local */
+    var renderLocais = function () {
+      var base = P.filter(function (p) { return (!ativo || p.reg === ativo) && (!sitAtiva || temSit(p, sitAtiva)); });
+      var L = {}, nomes = [];
+      base.forEach(function (p) {
+        if (localIgnorar && norm(p.nome) === localIgnorar) return;
+        if (!L[p.nome]) { L[p.nome] = { reg: p.reg, n: 0, soma: 0 }; nomes.push(p.nome); }
+        L[p.nome].n++; if (colSomaLista) L[p.nome].soma += num(pegar(p, colSomaLista)) || 0;
+      });
+      nomes.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+      var rotSoma = (colSomaLista || '').toLowerCase();
+      listEl.innerHTML = nomes.length ? nomes.map(function (nm, k) {
+        var x = L[nm], on = local === nm;
+        var sub = [x.reg, colSomaLista ? (x.soma ? fmt(x.soma) + ' ' + rotSoma : 'sem ' + rotSoma) : ''].filter(Boolean).join(' · ');
+        return '<li><button type="button" class="pm-item pm-item-val pm-item-local' + (on ? ' is-on' : '') + '" data-l="' + esc(nm) + '" aria-pressed="' + on + '" style="--c:' + cor[x.reg] + ';--i:' + Math.min(k, 20) + '">' +
+          '<span class="pm-dot"></span><span><b>' + esc(nm) + '</b><small>' + esc(sub) + '</small></span>' +
+          '<span class="pm-val" title="' + esc(rotPontos) + '">' + fmt(x.n) + '</span></button></li>';
+      }).join('') : '<li class="pm-msg pm-vazio">Nenhum resultado.</li>';
+    };
     var atualizarLista = function () {
+      if (listaLocais) { renderLocais(); return; }
       if (listaRegioes) { renderRegioes(); return; }
       var n = 0;
       listEl.querySelectorAll('.pm-item').forEach(function (b) {
@@ -340,9 +365,9 @@
       atualizarResumo(vis);
       destacarAreas();
       if (vis.length && !semCamera) {
-        var b = (!ativo && !sitAtiva) ? limitesTudo() : limites(vis);
-        if (ativo && areaBounds[ativo] && !soPontos) b.extend(areaBounds[ativo]);
-        map.fitBounds(b, { padding: pad(), maxZoom: soPontos ? 9.6 : 10, duration: 1600 });
+        var b = (!ativo && !sitAtiva && !local) ? limitesTudo() : limites(vis);
+        if (ativo && !local && areaBounds[ativo] && !soPontos) b.extend(areaBounds[ativo]);
+        map.fitBounds(b, { padding: pad(), maxZoom: local ? 13 : (soPontos ? 9.6 : 10), duration: 1600 });
       }
     };
     /* Áreas: a do filtro ativo ganha destaque; as outras esmaecem */
@@ -370,7 +395,8 @@
       map.on('mouseenter', 'pm-areas-fill', function () { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', 'pm-areas-fill', function () { map.getCanvas().style.cursor = ''; });
     };
-    var filtrar = function (r, semCamera) { ativo = (r && ativo !== r) ? r : null; aplicar(semCamera); };
+    var filtrar = function (r, semCamera) { ativo = (r && ativo !== r) ? r : null; local = null; aplicar(semCamera); };
+    var filtrarLocal = function (nm) { local = (nm && local !== nm) ? nm : null; aplicar(); };
     var filtrarSit = function (st) { sitAtiva = (st && sitAtiva !== st) ? st : null; aplicar(); };
 
     /* Lateral cheia (painel + filtros): se sobrar pouco espaço para a lista, a lateral inteira rola */
@@ -427,7 +453,8 @@
             '" aria-pressed="false" data-s="' + esc(st) + '" style="--c:#471F27">' + esc(st) + ' (' + n + ')</button>';
         }).join('');
       }
-      if (listaRegioes) renderRegioes();
+      if (listaLocais) renderLocais();
+      else if (listaRegioes) renderRegioes();
       else listEl.innerHTML = P.map(function (p, i) {
         var sub = bolhas ? [p.reg, p.sit].filter(Boolean).join(' · ')
                          : [p.info.length ? p.info[0].val : '', p.reg].filter(Boolean).join(' · ');
@@ -435,7 +462,7 @@
           '<span class="pm-dot' + (concluido(p) ? '' : ' is-andamento') + '"></span><span><b>' + esc(p.nome) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
           (bolhas ? '<span class="pm-val">' + fmt(p.valor) + '</span>' : '') + '</button></li>';
       }).join('');
-      if (bolhas && !listaRegioes) ordenar();
+      if (bolhas && !listaRegioes && !listaLocais) ordenar();
       ajustarLateral();
 
       P.forEach(function (p, i) {
@@ -520,11 +547,11 @@
     chipsEl.addEventListener('click', function (e) { var c = e.target.closest('.pm-chip'); if (c) filtrar(c.dataset.r); });
     listEl.addEventListener('click', function (e) {
       var b = e.target.closest('.pm-item'); if (!b) return;
-      if (b.dataset.r !== undefined) filtrar(b.dataset.r); else abrir(+b.dataset.i);
+      if (b.dataset.l !== undefined) filtrarLocal(b.dataset.l); else if (b.dataset.r !== undefined) filtrar(b.dataset.r); else abrir(+b.dataset.i);
     });
     if (busca) busca.addEventListener('input', function () { termo = norm(busca.value); atualizarLista(); });
     var btnTodas = root.querySelector('.pm-todas');
-    if (btnTodas) btnTodas.addEventListener('click', function () { ativo = null; sitAtiva = null; aplicar(); });
+    if (btnTodas) btnTodas.addEventListener('click', function () { ativo = null; sitAtiva = null; local = null; aplicar(); });
     if (sitEl) sitEl.addEventListener('click', function (e) { var c = e.target.closest('.pm-chip'); if (c) filtrarSit(c.dataset.s); });
     if (ordemEl) ordemEl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ordem]'); if (!b) return;
@@ -595,7 +622,7 @@
     });
   }
 
-  var VERSAO = '1.6.0';
+  var VERSAO = '1.7.0';
   window.PSAMapa = { iniciarTodos: iniciarTodos, lerCSV: lerCSV, versao: VERSAO };
 
   /* Cada cópia deste arquivo assume só o mapa do próprio widget (o elemento onde o <script> está),
