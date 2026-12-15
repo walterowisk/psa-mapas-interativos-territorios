@@ -149,7 +149,7 @@
 .psa-mapa .pm-item-reg.is-on{background:color-mix(in srgb,var(--c) 14%,transparent)!important}
 .psa-mapa .pm-item-reg .pm-val{font-size:17px}
 .psa-mapa .pm-item-local b{font-size:14.5px}
-.psa-mapa .pm-item-local small{color:#8A5A10;opacity:1;line-height:1.35;margin-top:2px}
+.psa-mapa .pm-item-local small{display:block;color:#8A5A10;opacity:1;font-size:12.5px;line-height:1.35;margin-top:3px}
 .psa-mapa .pm-item-local.is-on{background:color-mix(in srgb,var(--c) 14%,transparent)!important}
 .psa-mapa .pm-item-local .pm-val{font-size:16px}
 .psa-mapa .pm-situacoes{display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--pr) 12px var(--pl)}
