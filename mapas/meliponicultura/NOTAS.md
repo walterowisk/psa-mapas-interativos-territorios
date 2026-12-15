@@ -29,7 +29,27 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 - **Áreas:** contornos simplificados (precisão de ~150–300 m) para o mapa carregar rápido; ilhotas mínimas da
   Resex descartadas.
 
+## Campos (a partir da descrição de cada ponto no My Maps)
+
+- **nome** (título do balão): comunidade, quilombo ou aldeia; grafias corrigidas (ex.: "CARARIACÁ" → Carariacá,
+  "TAPARÁ GRANDRE" → Tapará Grande, "Pau d`arco do ituqui" → Pau d'Arco do Ituqui). Sem descrição → "Meliponário".
+- **Abelhas manejadas**: texto da descrição com grafia padronizada ("Jandaira", sem acento; "e" entre espécies). Sem
+  informação → "-".
+- **Colmeias**: número da descrição; 0 ou sem informação → "-". O painel soma as colmeias dos pontos filtrados.
+- **_abelhas** (oculta, só para o filtro): espécies do ponto separadas por ";" — Jandaira, Jandaira da várzea,
+  Canudo (amarela e preta), Tucano (amarela e preta), Uruçu (inclui boca de renda), Moça branca, Mosquito,
+  Abelha sabão.
+- Nomes de pessoas e fotos **não** são copiados.
+
 ## Pendências (dados) — validar com o coordenador da área
+
+- [ ] **6 pontos sem descrição** (título "Meliponário", abelhas e colmeias "-"): 4 na Resex (2 perto de Anã, 2 ao sul,
+      perto de -2.73, -55.17) e 2 no PAE Tapará (perto de Tapará Grande).
+- [ ] **24 pontos sem espécie de abelha** (18 só com território/comunidade ou iniciantes; 6 sem descrição) não aparecem
+      quando um filtro de abelha está ativo.
+- [ ] Colmeias: Aminã tem 2 produtores com 100 colmeias cada e o Quilombo São José um com 82 — conferir.
+- [ ] A descrição traz o território de cada ponto: os 13 de "Outras comunidades" são **PA Ituqui** (12) e
+      **Flona Tapajós** (1). Falta decidir se entram como territórios (e se há contorno das áreas).
 
 - [ ] **"Outras comunidades" (13 novos beneficiários):** 12 ficam juntos a ~15 km a leste do Quilombo Maria
       Valentina (região de Ipaupixuna / Ituqui?) e 1 perto de Prainha (Flona Tapajós?). Confirmar os nomes
@@ -45,5 +65,5 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| (próxima) | — | Removidos a situação "Já atendido" / "Novo beneficiário" (balões, filtro, selo, contagem e barra do painel) e o quadro "Em 2025"; painel mostra meliponários e territórios |
+| (próxima) | — | Balão com comunidade (título), abelhas manejadas e colmeias; filtro por abelha; soma de colmeias no painel (motor 1.6.0). Removidos a situação "Já atendido" / "Novo beneficiário" (balões, filtro, selo, contagem e barra do painel) e o quadro "Em 2025"; painel mostra meliponários e territórios |
 | meliponicultura-v1.0 | 14/12/2026 | Primeira versão, com localização exata e pendências de dados a validar com o coordenador da área: áreas dos territórios, pinos agrupados com ícone de favo, selo de novo beneficiário, lista por território, painel com totais e resultados de 2025. Motor 1.4.0 |
