@@ -32,7 +32,7 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 ## Campos (a partir da descrição de cada ponto no My Maps)
 
 - **nome** (título do balão): comunidade, quilombo ou aldeia; grafias corrigidas (ex.: "CARARIACÁ" → Carariacá,
-  "TAPARÁ GRANDRE" → Tapará Grande, "Pau d`arco do ituqui" → Pau d'Arco do Ituqui). Sem descrição → "Meliponário".
+  "TAPARÁ GRANDRE" → Tapará Grande, "Pau d`arco do ituqui" → Pau d'Arco do Ituqui; "Pixuna" → Pixuna do Tapará e "São Francisco do Arapiuns" → São Francisco, a pedido do PSA). Sem descrição → "Meliponário".
 - **Abelhas manejadas**: texto da descrição com grafia padronizada ("Jandaira", sem acento; "e" entre espécies). Sem
   informação → "-".
 - **Colmeias**: número da descrição; 0 ou sem informação → "-". O painel soma as colmeias dos pontos filtrados.
