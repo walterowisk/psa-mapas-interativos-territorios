@@ -7,7 +7,8 @@ Em 2025: 106 visitas técnicas, 610 caixas entregues, oficinas comunitárias, me
 capacitações em mel, própolis e pólen; 162 produtores atendidos.
 
 - **Origem:** Google My Maps "Cópia de Meliponicultura_2026" (9 camadas: 5 de pontos, 4 de áreas)
-- **Dados:** `dados.csv` (172 pontos) e `areas.geojson` (5 territórios; PAE Tapará a partir do KML `pae-tapara.kml` enviado em 16/12/2026 (166 vértices, sem
+- **Dados:** `dados.csv` (172 pontos) e `areas.geojson` (6 territórios; Região do Ituqui a partir do KML `regiao-ituqui.kml` (37 vértices; o Quilombo Maria
+  Valentina fica dentro dela e é desenhado por cima); PAE Tapará a partir do KML `pae-tapara.kml` enviado em 16/12/2026 (166 vértices, sem
   simplificação); Flona Tapajós a partir do KML oficial
   `FLONA_Tapajos_set2023.kml` — 23.557 vértices simplificados para 248, precisão ~200 m)
 - **Página no site:** Territórios
@@ -50,8 +51,8 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 - [ ] **24 pontos sem espécie de abelha** (18 só com território/comunidade ou iniciantes; 6 sem descrição) não aparecem
       quando um filtro de abelha está ativo.
 - [ ] Colmeias: Aminã tem 2 produtores com 100 colmeias cada e o Quilombo São José um com 82 — conferir.
-- [ ] A descrição traz o território de cada ponto: os 13 de "Outras comunidades" são **PA Ituqui** (12) e
-      **Flona Tapajós** (1). A Flona já entrou (área e ponto de Prainha I); falta o PA Ituqui (nome e contorno).
+- [x] A descrição traz o território de cada ponto: os 13 de "Outras comunidades" são **PA Ituqui** (12) e
+      **Flona Tapajós** (1). Resolvido: Flona Tapajós e Região do Ituqui (16/12/2026).
 
 - [ ] **"Outras comunidades" (13 novos beneficiários):** 12 ficam juntos a ~15 km a leste do Quilombo Maria
       Valentina (região de Ipaupixuna / Ituqui?) e 1 perto de Prainha (Flona Tapajós?). Confirmar os nomes
@@ -67,5 +68,5 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| (próxima) | — | Novo contorno do PAE Tapará (inclui Tapará Grande / Flexal II). Área da Flona Tapajós (Prainha I passa para ela). Lista lateral com os locais (comunidades, quilombos e aldeias) — clicar filtra o local (motor 1.7.0). Balão com comunidade (título), abelhas manejadas e colmeias; filtro por abelha; soma de colmeias no painel (motor 1.6.0). Removidos a situação "Já atendido" / "Novo beneficiário" (balões, filtro, selo, contagem e barra do painel) e o quadro "Em 2025"; painel mostra meliponários e territórios |
+| (próxima) | — | "Outras comunidades" vira Região do Ituqui, com área (o Quilombo Maria Valentina fica dentro dela). Novo contorno do PAE Tapará (inclui Tapará Grande / Flexal II). Área da Flona Tapajós (Prainha I passa para ela). Lista lateral com os locais (comunidades, quilombos e aldeias) — clicar filtra o local (motor 1.7.0). Balão com comunidade (título), abelhas manejadas e colmeias; filtro por abelha; soma de colmeias no painel (motor 1.6.0). Removidos a situação "Já atendido" / "Novo beneficiário" (balões, filtro, selo, contagem e barra do painel) e o quadro "Em 2025"; painel mostra meliponários e territórios |
 | meliponicultura-v1.0 | 14/12/2026 | Primeira versão, com localização exata e pendências de dados a validar com o coordenador da área: áreas dos territórios, pinos agrupados com ícone de favo, selo de novo beneficiário, lista por território, painel com totais e resultados de 2025. Motor 1.4.0 |
