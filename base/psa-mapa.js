@@ -24,7 +24,7 @@
  *   data-situacao-separador  ex.: ";" — a coluna de situação pode ter vários valores por ponto (filtro por qualquer um)
  *   colunas cujo nome começa com "_" servem a filtros e somas, mas não aparecem no balão
  *   data-lista="locais"      lista os nomes (pontos de mesmo nome viram um item com contagem); clicar filtra o local
- *     data-lista-soma        coluna somada em cada item (ex.: "Colmeias");  data-local-ignorar  nome genérico fora da lista
+ *     data-lista-soma        coluna somada em cada item (ex.: "Colmeias"); data-lista-soma-rotulo  texto da soma (padrão: nome da coluna);  data-local-ignorar  nome genérico fora da lista
  *   data-enquadrar     "pontos": enquadra só os pontos (ignora o tamanho das áreas)
  *   data-lista         "regioes": a lista lateral mostra as regiões com contagens, em vez dos pontos
  *   data-limites       JSON [[oeste,sul],[leste,norte]] — área máxima de navegação (padrão: Brasil)
@@ -288,7 +288,7 @@
         L[p.nome].n++; if (colSomaLista) L[p.nome].soma += num(pegar(p, colSomaLista)) || 0;
       });
       nomes.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
-      var rotSoma = (colSomaLista || '').toLowerCase();
+      var rotSoma = root.getAttribute('data-lista-soma-rotulo') || (colSomaLista || '').toLowerCase();
       listEl.innerHTML = nomes.length ? nomes.map(function (nm, k) {
         var x = L[nm], on = local === nm;
         var sub = [colSomaLista ? (x.soma ? fmt(x.soma) + ' ' + rotSoma : 'sem ' + rotSoma) : '', x.reg].filter(Boolean).join(' · ');
