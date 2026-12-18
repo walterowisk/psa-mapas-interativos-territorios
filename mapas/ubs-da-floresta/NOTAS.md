@@ -20,7 +20,7 @@ basta criar uma coluna nova no CSV: o cabeçalho vira o rótulo.
 | ubs-v1.1 | 2026-12-07 | Atualização do motor (1.0 → 1.3.0), sem mudança nos dados nem no visual: balão sempre acima dos pinos, cada motor assume só o mapa do próprio widget, enquadramento inicial mais robusto |
 | ubs-v1.2 | 2026-12-07 | Atualização do motor (1.3.0 → 1.3.1), sem mudança nos dados nem no visual: em tela cheia, a lateral rola com a rodinha do mouse em sites com rolagem suave (Lenis / plugin MouseWheel Smooth Scroll). Fora da tela cheia nada muda. Barra de rolagem da lateral na cor #0C5058 (Rio Tapajós) |
 | ubs-v1.3 | 2026-12-13 | Nova UBS Parauá (Santarém, inaugurada em outubro de 2026), primeira da região Baixo Tapajós (cor #2F7F86). Total 16* e nota "* até outubro de 2026.". Espaçamento interno da lateral: esquerda 24px, topo 20px, direita 20px (desktop e tablet na horizontal). Pinos e círculos não passam mais por cima dos botões "Ver todas" e "Satélite" |
-| (próxima) | — | Balões com padding de 14px em todos os lados e fonte de 13px nos campos dt/dd (novo padrão do CSS) |
+| ubs-v1.4 | 18/12/2026 | Balões com padding de 14px em todos os lados e fonte de 13px nos campos dt/dd (novo padrão do CSS); motor 1.7.0 |
 
 ## Pendências
 
