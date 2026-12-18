@@ -180,7 +180,7 @@
 .psa-mapa .pm-pop{animation:pm-in .35s both}
 .psa-mapa .pm-pop .reg{display:table;font-size:12px;font-weight:400;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px;margin:0 0 10px}
 .psa-mapa .pm-pop h4{font-family:"Red Hat Text",system-ui,sans-serif;font-size:18px;font-weight:600;line-height:1.2;text-transform:none;letter-spacing:0;margin:0 0 6px;padding-right:18px;color:var(--marrom)}
-.psa-mapa .pm-pop dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.psa-mapa .pm-pop dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px}
 .psa-mapa .pm-pop dt{opacity:.65}.psa-mapa .pm-pop dd{margin:0;font-weight:500}
 .psa-mapa .pm-pop p{margin:10px 0 0;font-size:14px;line-height:1.45}
 .psa-mapa .pm-pop img{display:block;width:100%;height:120px;object-fit:cover;border-radius:10px;margin:0 0 10px}
