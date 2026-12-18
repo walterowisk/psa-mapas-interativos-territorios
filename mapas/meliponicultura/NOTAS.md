@@ -68,5 +68,6 @@ Ao atualizar os dados, continuar sem nomes de pessoas.
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| (próxima) | — | Balões com padding de 14px em todos os lados (variável --pm-pop-pad no widget) |
 | meliponicultura-v1.1 | 17/12/2026 | "Outras comunidades" vira Região do Ituqui, com área (o Quilombo Maria Valentina fica dentro dela). Novo contorno do PAE Tapará (inclui Tapará Grande / Flexal II). Área da Flona Tapajós (Prainha I passa para ela). Lista lateral com os locais (comunidades, quilombos e aldeias) — clicar filtra o local (motor 1.7.0). Balão com comunidade (título), abelhas manejadas e colmeias; filtro por abelha; soma de colmeias no painel (motor 1.6.0). Removidos a situação "Já atendido" / "Novo beneficiário" (balões, filtro, selo, contagem e barra do painel) e o quadro "Em 2025"; painel mostra meliponários e territórios |
 | meliponicultura-v1.0 | 14/12/2026 | Primeira versão, com localização exata e pendências de dados a validar com o coordenador da área: áreas dos territórios, pinos agrupados com ícone de favo, selo de novo beneficiário, lista por território, painel com totais e resultados de 2025. Motor 1.4.0 |
